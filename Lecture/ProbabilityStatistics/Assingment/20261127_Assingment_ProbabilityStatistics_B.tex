@@ -11,28 +11,49 @@
 \maketitle
 
 \begin{tcolorbox}
+	$\alpha, \beta> 0$とする．
 \begin{enumerate}
-	$\alpha, \beta> 0$とする。
-	\item $M$が劣martingaleならば、
+	\item $M$が劣martingaleならば，
 \begin{equation}
 	N_t= -M_t,\ \ t\ge 0
 \end{equation}
-	で定まる$N_t$は優martingaleであることを示せ。
-	% \item 
-	$M= \{M_t\},\ \ N= \{N_t\}$が劣martingaleのとき、
+	で定まる$N_t$は優martingaleであることを示せ．
+	\item $M= \{M_t\},\ \ N= \{N_t\}$が劣martingaleのとき，
 \begin{equation}
 	X_t= \alpha M_t+ \beta N_t,\ \ t\ge 0
 \end{equation}
-	で定まる$X= \{X_t\}$は劣martingaleであることを示せ。
+	で定まる$X= \{X_t\}$は劣martingaleであることを示せ．
 \end{enumerate}
 \end{tcolorbox}
 
-\begin{enumerate}
-	\item a
-\end{enumerate}
 \begin{souanswer} %答案はここに書く
-
-
-
+	以下$M= \{M_t\}, N= \{N_t\}$は$\F_t$-可測で
+\begin{equation}
+	E[|M_t|]< \infty, E[|N_t|]< \infty, t\ge 0
+\end{equation}
+	とする．
+\begin{enumerate}
+	\item 劣martingaleの定義より$0\le \forall s\le \forall t$に対して
+\begin{align}
+	E[M_t; \F_s]\ge M_s\ \mathrm{a.s}
+	&\iff E[-N_t; \F_s]\ge -N_s\ \mathrm{a.s}\\
+	&\iff E[N_t; \F_s]\le N_s\ \mathrm{a.s}
+\end{align}
+	$N= \{N_t\}$は優martingaleの定義を満たす．
+	
+	\item 可測関数同士の線型結合もまた可測関数になるので$\forall t\ge 0$に対して$X_t$は$\F_t$-可測．\\	
+	$0< \forall s< \forall t$に対して$N, M$の劣martingale性より
+\begin{equation}
+	E[M_t; \F_s]\ge M_s,\ \ E[N_t; \F_s]\ge N_s\ \ \mathrm{a.s.}
+\end{equation}
+	が成り立つ．$\alpha> 0, \beta> 0$であるから
+\begin{align}
+	E[X_t; \F_s]
+	&= E[\alpha M_t+ \beta N_t; \F_s]\\
+	&= \alpha E[M_t; \F_s]+ \beta E[N_t; \F_s]\\
+	&\ge \alpha M_s+ \beta N_s= X_s
+\end{align}
+	が成り立ち，$X$は劣martingale．
+\end{enumerate}
 \end{souanswer}
 \end{document}
