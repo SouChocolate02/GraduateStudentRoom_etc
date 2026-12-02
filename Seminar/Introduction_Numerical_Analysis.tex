@@ -1,0 +1,295 @@
+%Introduction_Numerical_Anylysis
+\documentclass[dvipdfmx, leqno]{jsbook}
+\usepackage{soupreamble}
+
+\title{数値解析入門}
+\author{東京大学出版、数値解析入門、斎藤宜一}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter{数の表現}
+\section{浮動小数点数}
+    無理数(例：$\sqrt{2}$)を小数で表すには無限の桁が必要$\to$ 計算機では有限の桁(有限個の数)しか表せないため不可能
+
+    計算機で実数を近似的に表現するために\underline{浮動小数点数}を用いる。
+    数$x$は4つの正の整数$\beta, n, L, U$を用いて、
+\begin{equation} \label{eq:1.1}
+    x
+    = \pm\left(\frac{d_0}{\beta^0}+ \frac{d_1}{\beta^1}+ \cdots+ \frac{d_n}{\beta^n}\right)\cdot \beta^m\\
+    = \alpha\cdot \beta^m
+\end{equation}
+    の形で表される。ここで$d_0, \ldots, d_n$と$m$は
+\begin{align} \label{eq:1.2}
+% \begin{matrix}
+    0\le d_i\le \beta- 1\ \ (i= 0, 1, \ldots, n)\\
+    d_0\ne 0,\ \ -L\le m\le U
+% \end{matrix}
+\end{align}
+    をみたす整数とする\footnote{$\beta$：基数、$n$：桁数、$L$：最小指数、$U$：最大指数、$\alpha$：$x$の仮数(小数部)、$m$：指数部}。
+    また集合$\mathbb{F}$を
+\begin{align}
+    \mathbb{F}
+    &= \mathbb{F}(\beta, n, L, U)\\
+    &= \{0\}\cup \{\eqref{eq:1.1}と\eqref{eq:1.2}で表される数\}
+\end{align}
+    と定め、$\beta$進$n+ 1$桁の浮動小数点数系とよぶ。
+
+\begin{souexample}
+    $\beta= 2,\ n= 2,\ L= 2,\ U= 1$として浮動小数点数系を構成すると、
+\begin{align}
+    \mathbb{F}
+    &= \mathbb{F}(2, 2, 2, 1)\\
+    &= \{0\}\cup \left\{\pm\frac{d}{4}\times 2^m;\ \begin{matrix}4\le d\le 7,\\ -2\le m\le 1\end{matrix}\right\}
+\end{align}
+\end{souexample}
+
+% \begin{tabular}{c|cccc}
+%     $m$\ $d$& 4& 5& 6& 7\\ \hline
+%     -2& $\pm 1/4$& $\pm 5/16$& $\pm 3/8$& $\pm 7/16$\\
+%     -1& $\pm 1/2$& $\pm 5/8$& $\pm 3/4$& $\pm 7/8$\\
+%     0& $\pm 1$& $\pm 5/4$& $\pm 3/2$& $\pm 7/4$\\
+%     1& $\pm 2$& $\pm 5/2$& $\pm 3$& $\pm 7/2$
+% \end{tabular}
+
+\begin{table}[h]
+\begin{tikzpicture}[scale= 2]
+% \begin{center}
+    \draw[thick] (-4.0, 0)-- (4.0, 0); %数直線本体
+
+    \foreach \x in {1/4, 1/2, 1, 2, 5/16, 5/8, 5/4, 5/2, 3/8, 3/4, 3/2, 3, 7/16, 7/8, 7/4, 7/2} {
+    \fill[black] (\x, 0) circle (1.25pt); %正の範囲の表せる点
+    }
+
+    \foreach \x in {-1/4, -1/2, -1, -2, -5/16, -5/8, -5/4, -5/2, -3/8, -3/4, -3/2, -3, -7/16, -7/8, -7/4, -7/2} {
+    \fill[black] (\x, 0) circle (1.25pt); %負の範囲の表せる点
+    }
+\end{tikzpicture}
+\caption{浮動小数点系の例($\beta= 2,\ n= 2,\ L= 2,\ U= 1$)}
+\end{table}
+
+    計算のために入力した数値や計算途中の中間的な数値、最終的な数値はすべて近い$\mathbb{F}$の要素で近似的に表される。たとえば$\tilde{x}\in \R$は
+\begin{equation} \label{eq:1.3}
+    \tilde{x}= \sigma\left(\frac{d_0}{\beta^0}+ \cdots+ \frac{d_n}{\beta^n}+ \frac{d_{n+ 1}}{\beta^{n+ 1}}+ \cdots\right)\cdot \beta^m
+\end{equation}
+    の形で表されているとする。  $\sigma$は-1か1であり、$-L\le m\le U$が成り立つとする。
+    このとき$\tilde{x}$の近似値として
+\begin{equation}
+    x= \sigma\left(\frac{d_0}{\beta^0}+ \cdots+ \frac{d_n}{\beta^n}\right)\cdot \beta^m
+\end{equation}
+    を採用する方法を\underline{切り捨て}という。
+    一方
+\begin{align}
+    x&= \sigma\left(\frac{d_0}{\beta^0}+ \cdots+ \frac{\hat{d}_n}{\beta^n}\right)\cdot \beta^m,\\ 
+    \hat{d}_n&= 
+    \begin{cases}
+        d_n;\ d_{n+ 1}< \frac{\beta}{2}\\
+        d_n+ 1;\ d_{n+ 1}\ge \frac{\beta}{2}
+    \end{cases}
+\end{align}
+    を採用する方法を\underline{四捨五入(($\beta/2- 1$)捨($\beta/2$)1入)}という。四捨五入は$\tilde{x}$の近似値として$|x- \tilde{x}|$の値が最小になるような$x$を採用していることになる\footnote{すなわち$x\in \R \st |x- \tilde{x}|= \min_{y\in \mathbb{F}} |y- \tilde{x}|$}。
+    とくに$\tilde{x}$が$x_1$と$x_2$の中間の値\footnote{$d_{n+ 1}= \beta/2, d_{n+ 2}= d_{n+ 3}= \cdots= 0$}の場合は、
+\begin{align}
+    x_1
+    &= \sigma\left(\frac{d_0}{\beta^0}+ \cdots+ \frac{d_n}{\beta^n}\right)\cdot \beta^m,\\
+    x_2
+    &= \sigma\left(\frac{d_0}{\beta^0}+ \cdots+ \frac{d_n+ 1}{\beta^n}\right)\cdot \beta^m
+\end{align}
+    が$|x_1- \tilde{x}|= |x_2- \tilde{x}|$をみたすので、$x_1, x_2$の2つが$x$の候補となり得るが、$x= x_2$を採用している。
+
+    このように$\tilde{x}$の近似値として$|x- \tilde{x}|$が最小になるような$x\in \mathbb{F}$を採用する方法を\underline{最近点への丸め}という。
+    もう1つの最近点への丸めの方法に\underline{最近偶数への丸め}がある。この方法では、$|x- \tilde{x}|= \min_{y\in \mathbb{F}}|y- \tilde{x}|$をみたす$x\in \mathbb{F}$が一意的に定まるとき、すなわち$\tilde{x}$が$x_1$と$x_2$の中点でないとき、$\tilde{x}$の近似値として$x$を採用する。一方で$\tilde{x}$が$x_1$と$x_2$の中点のときには、$d_n$の値を考慮して、
+\begin{equation}
+    d_n= 
+\begin{cases}
+    x_1\ \ (d_n:\mathrm{odd})\\
+    x_2\ \ (d_n:\mathrm{even})
+\end{cases}
+\end{equation}
+    とする。このとき結果として新しい$d_n$は必ず偶数になる\footnote{丸めの結果、新しい$d_n$が常に偶数になるという意味ではない}。
+    このといに$\tilde{x}\in \R$に$x\in \mathbb{F}$を対応させることを\underline{丸める}といい、丸めによって生じる誤差を\underline{丸め誤差(rounding error)}という。
+    なお計算結果の絶対値が大きすぎるために$\mathbb{F}$の要素で表現できなくなることを\underline{オーバーフロー}、反対に絶対値が小さすぎるために$\tilde{x}\ne 0$が0に丸められてしまうことを\underline{アンダーフロー}という。
+
+    $\mathbb{F}$の要素の並びにはムラがあるが、つぎのような意味で、相対的な丸め誤差は一定値以下となる。すなわち$(0\ne) \tilde{x}\in \R$を$x\in \mathbb{F}$で近似したとき、
+\begin{equation} \label{eq:1.4}
+    \left|\frac{\tilde{x}- x}{\tilde{x}}\right|\le 
+\begin{cases}
+    \frac{1}{2}\beta^{-n}\ \ (最近点への丸め)\\
+    \beta^{-n}\ \ (切り捨て)
+\end{cases}
+\end{equation}
+    が成り立つ。ここに現れる$\epsilon_M= \beta^{-n}$を計算機イプシロン(machine epsilon)とよぶ。これは1より大きい最小の$\mathbb{F}$の要素と1との差に等しい。
+    \eqref{eq:1.4}より一般に、
+\begin{equation}
+    \tilde{x}= x(1+ y_x),\ \ |y_x|\le \eqref{eq:1.4}の右辺
+\end{equation}
+    を満たす実数$y_x$が存在することがわかる。
+
+\section{浮動小数点数の演算}
+    浮動小数点数系$\mathbb{F}= \mathbb{F}(\beta, n, L, U)$において、四則演算は次のようになされていると考えてよい。2つの数$x= \xi\cdot \beta^l, y= \eta\cdot \beta^m$が与えられたとする。
+
+
+\underline{加減算}
+\begin{enumerate}
+    \item 指数を一致させるように、仮数部を調整する。
+    \item 仮数部の加減算を実行する。
+    \item $n+ 1$桁の浮動小数点数になるように丸める。
+\end{enumerate}
+
+\underline{乗除算}
+\begin{enumerate}
+    \item 仮数部の乗除算を実行する。
+    \item 乗算の場合は$l+ m$を、除算の場合は$l- m$を新な指数とする。
+    \item $n+ 1$桁の浮動小数点数になるように丸める。
+\end{enumerate}
+    前節で紹介したような丸め方の方法を1つ固定して、写像$r\colon \R\to \mathbb{F}$を考える。すなわち$\tilde{x}\in \R$を丸めた結果を$r(\tilde{x})\in \mathbb{F}$とする。そうして$\mathbb{F}$における加算を、
+\begin{equation}
+    x\oplus y= r(x+ y)\ \ (x, y\in \mathbb{F})
+\end{equation}
+    で定義する。
+
+\chapter{連立一次方程式と行列の分解}
+\section{連立方程式とCramerの公式}
+    $n$変数の一次連立方程式
+\begin{equation}
+\begin{cases}
+    a_{(1,1)}x_1+ a_{(1, 2)}x_2+ \cdots+ a_{(1, n)}x_n= b_1\\
+    a_{(2,1)}x_1+ a_{(2, 2)}x_2+ \cdots+ a_{(2, n)}x_n= b_2\\
+    \vdots\\
+    a_{(n,1)}x_1+ a_{(n, 2)}x_2+ \cdots+ a_{(n, n)}x_n= b_n
+\end{cases}\iff 
+\begin{pmatrix}
+    a_{(1, 1)}& a_{(1, 2)}& \cdots& a_{(1, n)}\\
+    a_{(2, 1)}& a_{(2, 2)}& \cdots& a_{(2, n)}\\
+    \vdots& \vdots& \ddots& \vdots\\
+    a_{(n, 1)}& a_{(n, 2)}& \cdots& a_{(n, n)}
+\end{pmatrix}\begin{pmatrix}x_1\\ x_2\\ \vdots\\ x_n\end{pmatrix}= \begin{pmatrix}b_1\\ b_2\\ \vdots\\ b_n\end{pmatrix}\iff A\bm{x}= \bm{b}
+    % ただしA= 
+    % \begin{pmatrix}
+    %     a_{(1, 1)}& \cdots& a_{(1, n)}\\
+    %     a_{(2, 1)}& \cdots& a_{(2, n)}\\
+    %     \vdots& \ddots& \vdots\\
+    %     a_{(n, 1)}& \cdots& a_{(n, n)}    
+    % \end{pmatrix}
+\end{equation}
+    をみたすベクトル$\bm{x}= (x_i)\in \C^n$を求める問題を考える。$\forall \bm{b}$に対して一意な解$\bm{x}$を持つための$A$の条件を考える。$A$についての必要十分条件は以下の\ref{eq:連立方程式を解くための条件：逆行列が存在}, \ref{eq:連立方程式を解くための条件：行列式が0以外}, \ref{eq:連立方程式を解くための条件：0ベクトル}のいずれかが成り立つこと。    
+\begin{souanswer}
+    \underline{Review(線形代数)：}
+    連立方程式$A\bm{x}= \bm{b}$が一意的な解$\bm{x}$を持つための行列$A$の条件
+\begin{enumerate}
+    \item $\exists A^{-1} \st AA^{-1}= A^{-1}A= I$ \label{eq:連立方程式を解くための条件：逆行列が存在}
+    \item $\det{A}\ne 0$ \label{eq:連立方程式を解くための条件：行列式が0以外}
+    \item $A\bm{y}= \bm{0}\Rightarrow \bm{y}= \bm{0}$ \label{eq:連立方程式を解くための条件：0ベクトル}
+\end{enumerate}
+\end{souanswer}
+
+
+
+    あるいは同じことであるが$\N_n= \{1, \ldots, n\}$から$\N_n$への全単射写像$\sigma$を考えるといってもよい。このような$\sigma$を$\N_n$上の\underline{置換}という。$\N_n$上の置換全体の集合を$\Sigma_n$とかく。このとき$A$の行列式は、
+\begin{equation}
+    \det{A}:= \sum_{\sigma\in \Sigma_n} (-1)^{m_\sigma} a_{\sigma(1), 1}a_{\sigma(2), 2}\cdots a_{\sigma(n), n}
+\end{equation}
+    で定義されるのであった。ただし$\{1, 2, \ldots, n\}$から$\{\sigma(1), \sigma(2), \ldots, \sigma(n)\}$をつくるのに必要な並べ替えの回数を$m_\sigma$と書いている。2つの行列$A, B$について
+\begin{equation} \label{eq:2.3}
+    \det{(AB)}= \det{A}\det{B}
+\end{equation}
+    が成り立つ。また$\det{I}= 1$である。したがって$A$が正則ならば$\det{A^{-1}}\cdot \det{A}= 1$が成り立つ。
+    $A$が正則な行列としよう。このとき\eqref{eq:2.2}の解$\bm{x}= (x_i)$を具体的に表現する公式としてCramerの公式
+\begin{equation} \label{eq:2.4}
+    x_1= \frac{1}{\det{A}}\det{\tilde{A}_1},\  \ldots,\ x_n= \frac{1}{\det{A}}\det{\tilde{A}_n}
+\end{equation}
+    は有名である。ただし$A$の第$j$列を$\bm{a}_j$として$A= (\bm{a}_1, \ldots, \bm{a}_n)$と表したとき、$\tilde{A}= (\bm{a}_1, \ldots, \bm{a}_{j- 1}, \bm{a}_{j+ 1}, \ldots, \bm{a}_n)$で定義される行列を表す。
+
+\begin{souexample}
+    Cramerの公式を行列式にそのまま適用することで実際に実行される演算の回数を概算せよ。
+\end{souexample}
+    
+    $n$次正方行列の行列式を求めるために必要な演算の回数を$d_n$とする。
+    $A$から第$i$行、第$j$列を除いて得られる行列を$A_{i, j}$とかく。$\det{A}$を第$i$行で展開すると、
+\begin{equation}
+    \det{A}= a_{(1, 1)}\det{A_{(1, 1)}}+ \cdots+ a_{(1, n)}\det{A_{(1, n)}}
+\end{equation}
+    となるが、各$\det{A}_{(1, j)}$を計算するためには、$d_{n- 1}$回の計算が必要であるため、$d_n= n(d_{n- 1}+ 1)$という関係が成り立つ。一方$d_2= 2\times (d_{2- 1}+ 1)= 2\times (d_1+ 1)= 2$
+
+
+
+
+
+
+
+
+
+\section{Hermit行列と実対称行列}
+    $\C^n$の内積
+\begin{equation}
+    \langle{\bm{x}, \bm{y}}\rangle= \bm{x}\cdot \bm{y}= \bm{y}^*\bm{x}= \sum_{i= 1}^n x_i\bar{y}_i\ \ \ (\bm{x}= (x_i), \bm{y}= (y_i)\in \C^n)
+\end{equation}
+    を復習する。実際これは$\C^n$において内積の公理\ref{state:Cの内積の公理(1)}, \ref{state:Cの内積の公理(2)}, \ref{state:Cの内積の公理(3)}を満たす。
+\begin{enumerate}
+    \item $\langle{\bm{x}, \bm{x}}\rangle\ge 0\ (\bm{x}\in \C^n).\ \ \langle{\bm{x}, \bm{x}}\rangle= 0ならば\bm{x}= \bm{0}$ \label{state:Cの内積の公理(1)}
+    \item $\langle{\bm{x}, \bm{y}}\rangle= \bar{\langle{\bm{y}, \bm{x}}\rangle}\ \ (\bm{x}, \bm{y}\in \C^n)$ \label{state:Cの内積の公理(2)}
+    \item $\langle{\bm{x}+ \bm{y}, \bm{z}}\rangle= \langle{\bm{x}, \bm{z}}\rangle+ \langle{\bm{y}, \bm{z}}\rangle,\ \ \langle{\alpha\bm{x}, \bm{y}}\rangle= \alpha\langle{\bm{x}, \bm{y}}\rangle,\ \ (\bm{x}, \bm{y}\in \C^n,\ \alpha\in \C)$ \label{state:Cの内積の公理(3)}
+\end{enumerate}
+    また
+\begin{equation}
+    \norm{x}= \sqrt{\langle{\bm{x}, \bm{x}}\rangle}= \sqrt{|x_1|^2+ \cdots+ |x_n|^2}
+\end{equation}
+    はベクトル$\bm{x}= (x_i)$の長さを表す。なお$|z|$は複素数$z= u+ vi\ \ (u, v\in \R)$の絶対値$|z|= \sqrt{u^2+ v^2}$を意味し、とくに$|z|^2= z\bar{z}$である。
+    $\bm{x}\in \C^n\slash \{0\}= \{\bm{x}\in \C^n; \bm{x}\ne \bm{0}\}$に対し、
+\begin{equation}
+    \bm{y}= \frac{1}{\norm{x}}\bm{x}
+\end{equation}
+    で定義される$\bm{y}$を$\bm{x}$の\underline{正規化}という。この$\bm{y}$は、$\norm{\bm{y}}$をみたす。
+    $\bm{x}, \bm{y}\in \C^n\slash \{\bm{0}\}$が
+\begin{equation}
+    \langle{\bm{x}, \bm{y}}\rangle= 0
+\end{equation}
+    をみたすとき$\bm{x}$と$\bm{y}$は\underline{直交する}という。
+    一般に、$A= (a_{i, j})\in \C^{n\times m}$に対して
+\begin{equation}
+    \langle{A\bm{x}, \bm{y}}\rangle= \langle{\bm{x}, A^*\bm{y}}\rangle\ \ (\bm{x}, \bm{y}\in \C^n)
+\end{equation}
+    が成り立つ。ただし$A^*= \bar{A}^\top= \bar{T^\top}= (\bar{a_{i, j}})$は$A$の共役転置(Hermit転置)行列を、$A^\top= (a_{j, i})$は$A$の転置行列を表す。
+
+    $A= A^*$をみたす$A\in \C^{n\times n}$をHermit行列とよぶ。$A$がHermit行列であることと、任意の$\bm{x}, \bm{y}\in \C^n$に対して$\langle{A\bm{x}, \bm{y}}\rangle= \langle{\bm{x}, A\bm{y}}\rangle$が成り立つことは同値である。そして$A$がHermitならば、任意の$\bm{x}\in \C$に対して、$\langle{A\bm{x}, \bm{x}}\rangle= \langle{\bm{x}, A\bm{x}}\rangle$なので、結局$\langle{A\bm{x}, \bm{x}}\rangle= \bar{\langle{A\bm{x}, \bm{x}}\rangle}$となり、これは$\langle{A\bm{x}, \bm{x}}\rangle\in \R$を意味する。
+    
+    Hermit行列には正値性という概念が定義できる。これを述べるために$A\in \C^{n\times n}$の固有値$\lambda\in \C$と固有ベクトル$\bm{v}\in \C^n$が必要である。これは
+\begin{equation} \label{eq:2.5}
+    A\bm{v}= \lambda\bm{v},\ \ \bm{v}\ne \bm{0}
+\end{equation}
+    をみたすものであった。$\lambda$が$A$の固有値であることと、行列$\lambda I- A$が特異(非正則)であることは同値であり、$\lambda$が固有方程式
+\begin{equation} \label{eq:2.6}
+    \det{(\lambda I- A)= 0}
+\end{equation}
+    の解であることは同値である。\eqref{eq:2.6}は$n$次方程式なので、重複度を含め、$n$個の解をもつ。もし$A\in \R^{n\times n}$であっても、一般に$\lambda$は複素数、$\bm{v}$は複素ベクトルとなるので注意しなければならない。Hermit行列$A$の固有値$\lambda$は必ず実数になる。これは$\bm{v}$を$\lambda$に対応する固有ベクトルとすると、$\langle{A\bm{v}, \bm{v}}\rangle= \lambda\langle{\bm{v}, \bm{v}}\rangle$だが、$\langle{A\bm{v}, \bm{v}}\rangle$と$\lambda\langle{\bm{v}, \bm{v}}\rangle$はともに実数なので、$\lambda$も実数となるからである。
+    $A\in \C^{n\times n}$とする。任意の正則行列$P$に対して$B= P^{-1}AP$と定義すると、$A$の固有値と$B$の固有値はすべて一致する
+    。実際$\lambda I- P^{-1}AP= P^{-1}(\lambda I- A)P$なので、
+\begin{align}
+    \det{(\lambda I- B)}
+    &= \det{(P^{-1}(\lambda I- A)P)}\\
+    &= (\det{P})^{-1}\det{(\lambda I- A)}\det{P}
+    = \det{(\lambda I- A)}
+\end{align}
+    である。また$A= PBP^{-1}$かつ$A^n= PB^nP^{-1}$が成り立つ。2つの行列$A, B$が正則行列$P$を介して$B= P^{-1}AP$と表されるとき、$A$と$B$は\underline{相似}であるといい、$A$と$B$を対応させる写像を\underline{相似変換}という。
+
+    $A$をHermit行列、$\lambda_1, \ldots, \lambda_n$をその固有値、$\bm{v}_1, \ldots, \bm{v}_n$を対応する固有ベクトルとする。簡単のため、$\lambda_1, \ldots, \bm{v}_n$はすべて相異なると仮定する。このとき$V= (\bm{v}_1, \ldots, \bm{v}_n)\in \C^{n\times n}$と定義すると、
+\begin{equation}
+    AV= (\lambda_1\bm{v}_1, \ldots, \lambda_n\bm{v}_n)= V\begin{pmatrix}\lambda_1& & \huge{\text{0}}\\ & \ddots& \\ \huge{\text{0}}& & \lambda_n\end{pmatrix}
+\end{equation}
+    となるから、$A$は対角行列$B= \diag{(\lambda_i)}$と相似である。
+    このことを$A$は\underline{対角化可能}であるという。しかし固有ベクトルの取り方を少し工夫すると、もっと便利な表現が得られる。それには$\lambda_j\ne \lambda_k$ならば$\bm{v}_j$と$\bm{v}_k$が直交することに注意する。
+    実際$\langle{A\bm{v}_j, \bm{v}_k}\rangle= \lambda_j\langle{\bm{v}_j, \bm{v}_k}\rangle$かつ$\langle{\bm{v}_j, A\bm{v}_k}\rangle= \bar{\lambda_k}\langle{\bm{v}_j, \bm{v}_k}\rangle$であるが、$A$はHermit行列であるから
+
+
+
+\newpage
+
+\section{Gaussの消去法}
+    連立一次方程式
+\begin{equation} \label{eq:2.18}
+    A\bm{x}= \bm{b}\iff \sum_{j= 1}^n a_{(i, j)}x_j= b_j\ \ (1\le i\le n)
+\end{equation}
+    の解法の中でもっとも基本的であり、応用上も重要なのは\underline{Gaussの消去法}である。ここで、$A= (a_{(i, j)})\in \R^{n\times n}$は係数行列、$\bm{b}= (b_i)\in \R^n$は右辺ベクトル、$\bm{x}= (x_i)\in \R^n$は解ベクトルである。
+\end{document}
