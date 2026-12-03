@@ -292,4 +292,301 @@
     A\bm{x}= \bm{b}\iff \sum_{j= 1}^n a_{(i, j)}x_j= b_j\ \ (1\le i\le n)
 \end{equation}
     の解法の中でもっとも基本的であり、応用上も重要なのは\underline{Gaussの消去法}である。ここで、$A= (a_{(i, j)})\in \R^{n\times n}$は係数行列、$\bm{b}= (b_i)\in \R^n$は右辺ベクトル、$\bm{x}= (x_i)\in \R^n$は解ベクトルである。
+    Gaussの消去法では$A$と$\bm{b}$に基本変形
+\begin{enumerate}
+    \item 第$i$行と第$j$行を交換する。
+    \item 第$i$行を$\alpha$倍する。
+    \item 第$i$行を$\alpha$倍を第$i$行に加える。
+\end{enumerate}
+    を施すことによって、方程式\eqref{eq:2.18}を
+\begin{equation}
+    U\bm{x}= \bm{c}\iff
+    \begin{pmatrix}
+    u_{(1, 1)}& u_{(1, 2)}& \cdots& u_{(1, n)}\\
+    & u_{(2, 2)}& \cdots& u_{(2, n)}\\
+    & & \ddots& \vdots\\
+    \huge{\text{0}}& & & u_{(n, n)}\\
+    \end{pmatrix}
+    \begin{pmatrix}x_1\\ x_2\\ \vdots\\ x_n\end{pmatrix}= 
+    \begin{pmatrix}c_1\\ c_2\\ \vdots\\ c_n\end{pmatrix}
+\end{equation}
+    の形に変形する。この過程を\underline{前進消去}という。基本変形によって係数行列の正則性は損なわれないことに注意する。ひとたびこのような形に変形できたなら、解を求めることは容易になる。すなわち一変数の一次方程式を下から順に解いて、
+\begin{equation}
+    x_n= \frac{1}{u_{(n, n)}}c_n, \ldots, x_1= \frac{1}{u_{(1, 1)}}\left(c_1- \sum_{j= 2}^n u_{(1, j)}x_j\right)
+\end{equation}
+    とすればよい。この過程を\underline{後退代入}という。
+    前進消去の過程をもう少し詳しく見るために$A^{(1)}= (a^{(1)}_{(i, j)})= A, \bm{b}= (b^{(1)}_i)= \bm{b}$とおき、前進消去の第1段、すなわち$a^{(1)}_{(1, 1)}$の下にある成分を0に変形する過程を経て、
+\begin{equation}
+    \begin{pmatrix}
+    a^{(1)}_{(1, 1)}& a^{(1)}_{(1, 2)}& \cdots& a^{(1)}_{(1, n)}\\
+    0& a^{(2)}_{(2, 2)}& \cdots& a^{(2)}_{(2, n)}\\
+    \vdots& \vdots& \ddots& \vdots\\
+    0& a^{(2)}_{(n, 2)}& \cdots& a^{(2)}_{(n, n)}
+    \end{pmatrix}
+    \begin{pmatrix}x_1\\ x_2\\ \vdots\\ x_n\end{pmatrix}
+    = \begin{pmatrix}b^{(1)}_1\\ b^{(2)}_2\\ \vdots\\ b^{(2)}_n\end{pmatrix}
+\end{equation}
+    と変形したとしよう。具体的には
+\begin{align}
+    a^{(2)}_{(i, j)}
+    &= a^{(1)}_{(i, j)}- \frac{a^{(1)}_{(i, 1)}}{a^{(1)}_{(1, 1)}}   a^{(1)}_{(1, j)}\ \ (i= 2, \ldots, n,\ j= 2, \ldots, n)\\
+    b^{(2)}_{(i)}
+    &= b^{(1)}_{(i)}- \frac{a^{(1)}_{(i, 1)}}{a^{(1)}_{(1, 1)}}  b^{(1)}_{(1)}\ \ (i= 2, \ldots, n)
+\end{align}
+    という関係がある。そして前進消去の第2段では$a^{(2)}_{(2, 2)}$の下にある成分を0にする。このように変形を続けていくと前進消去の第$k$段では、$A^{(k)}= (a^{(k)}_{(i, j)}),\ \bm{b}^{(k)}= (b^{(k)}_i)$から$A^{(k+ 1)}, \bm{b}^{(k+ 1)}$
+\begin{equation} \label{eq:2.19}
+    a^{(k+ 1)}_{(i, j)}= a^{(k)}_{(i, j)}- \frac{a^{(k)}_{(i, j)}}{a^{(k)}_{(k, k)}}a^{(k)}_{(k, j)}
+\end{equation}
+
+\begin{equation} \label{eq:1.20}
+    b^{k+1}_{(i)}= b^{(k)}_{(i)}N
+\end{equation}
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+    あ
+
+
+
+
+\section{Hermit行列と実対称行列}
+\section{優対角行列と既約行列}
+\section{Gaussの消去法}
+
+    % p25の行列
+\begin{equation}
+    A^{(k)}= 
+\begin{pmatrix}
+    a^{(1)}_{(1, 1)}& a^{(1)}_{(1, 2)}& \cdots& \cdots& \cdots& a^{(1)}_{(1, n)}\\
+    {}& \ddots& {}& {}& {}& \ddots\\
+    {}& {}& a^{(k)}_{(k, k)}& a^{(k)}_{(k, k+ 1)}& \cdots& a^{(k)}_{(k, n)}\\
+    {}& {}& a^{(k)}_{(k+ 1, k)}& a^{(k)}_{(k+ 1, k+ 1)}& \cdots& a^{(k)}_{(k+ 1, k)}\\
+    {}& {}& \vdots& {}& \ddots& \vdots\\
+    \huge{\text{0}}& {}& a^{(k)}_{(n, k)}& a^{(k)}_{(n, k+ 1)}& \cdots& a^{(k)}_{(n, n)}
+\end{pmatrix}
+\end{equation}
+    と変形されている。$1\le m\le n$とすると、$A^{(k)}$の$m$座の首座小行列$A^{(k)}_m$は$A$の$m$次の首座小行列$A_m$にGaussの消去法を適用して、第$k- 1$段の消去後に得られる行列と同じである。すなわち$(A^{(k)})_m= (A_m)^{(k)}$であるから、これを$A^{(k)}_m$とかく。ただし$m\le k$のときは$A^{(k)}_m= A^{(m)}_m$である。消去法の変形によって係数行列の正則性は失われないので、$A^{(k)}_m$が正則であることと、$A_m$が正則であることは同値である。$1\le k\le n- 1$として、\eqref{eq:2.23}が$l= 1, \ldots, k$に対して成立すると仮定しよう。そして第$k$段の消去を行って、$a^{(k+ 1)}_{(k+ 1, k+ 1)}$を算出したいが、それには$A^{(k)}_{k+ 1}$に着目すればよい。いま
+\begin{equation}
+    A^{(k)}_k= 
+\begin{pmatrix}
+    A^{(k)}_{k- 1}& \cdots\\
+    \bm{0}^\top& a^{(k)}_{(k, k)}
+\end{pmatrix},\ \
+A^{(k)}_{(k+ 1)}= 
+\begin{pmatrix}
+    A^{(k)}_{k- 1}& \cdots& \cdots\\
+    {}& a^{(k)}_{(k, k)}& a^{(k)}_{(k, k+ 1)}\\
+    \bm{0}^\top& a^{(k)}_{(k+ 1, k)}& a^{(k)}_{(k+ 1, k+ 1)}
+\end{pmatrix}
+\end{equation}
+    であるから、
+\begin{align}
+    \det{A^{(k)}_{(k)}}
+    &= \det{A^{(k)}_{(k- 1)}}\cdot a^{(k)}_{(k, k)},\\
+    \det{A^{(k)}_{(k+ 1)}}
+    &= \det{A^{(k)}_{(k- 1)}}\cdot \big[a^{(k)}_{(k, k)}a^{(k)}_{(k+ 1, k+ 1)}- a^{(k)}_{(k, k+ 1)}a^{(k)}_{(k+ 1, k)}\big]
+\end{align}
+    と計算できる。したがって\eqref{eq:2.19}も使うと、
+\begin{equation}
+    \det{A^{(k)}_{(k+ 1)}}= \det{A^{(k)}_{(k)}}\cdot a^{(k+ 1)}_{(k+ 1, k+ 1)}
+\end{equation}
+    すなわち
+\begin{equation}
+    \det{A_{k+ 1}}\ne 0\iff
+    \det{A^{(k)}}_{(k+ 1)}\ne 0\iff
+    a^{(k+ 1)}_{(k+ 1, k+ 1)}\ne 0
+\end{equation}
+    であり、帰納法の仮定の下で、\eqref{eq:2.23}が$l= k+ 1$のときも成立することが確かめられた
+
+    この定理と問題の結果を組み合わせると以下の定理\ref{thm:2.4.2}が得られる。
+
+\begin{southm}{1}
+    $A\in \R^{n\times n}$が、正定値実対称、一般化狭義優対角、あるいは符号条件\eqref{eq:2.17}を満たす正則な優対角行列のいずれかならば、連立一次方程式\eqref{eq:2.18}に対するGaussの消去法は\eqref{eq:2.22}を満たす。
+\end{southm}
+    
+    次に\eqref{eq:2.22}を仮定せず、一般の正則行列$A$に対してGaussの消去法を適用することを考える。この場合$a^{(k)}_{(k, k)}= 0$となった際に、行の交換が必要になるが、数値計算の観点からはこれだけでは不十分である。まずはStewartによる次の例を検討する。
+
+\begin{souexample}
+    方程式
+\begin{equation}
+\begin{cases}
+    0.001x_1+ 2.000x_2+ 3.000x_3= 5.001\\
+    -1.000x_1+ 3.712x_2+ 4.623x_3= 7.335\\
+    -2.000x_1+ 1.072x_2+ 5.643x_3= 4.715
+\end{cases}
+\end{equation}
+    の解は$x_1= x_2= x_3= 1$である。これを10進4桁、四捨五入で数値的に計算する。前進消去は
+\begin{align}
+\begin{pmatrix}
+    0.001& 2.000& 3.000& 5.001\\
+    -1.000& 3.712& 4.623& 7.335\\
+    -2.000& 1.072& 5.643& 4.715
+\end{pmatrix}
+    &\to 
+\begin{pmatrix}
+    0.001& 2.000& 3.000& 5.001\\
+    0& 2004& 3005& 5008\\
+    0& 4001& 6006& 1.000\times 10^4
+\end{pmatrix}\\
+    &\to 
+\begin{pmatrix}
+    0.001& 2.000& 3.000& 5.001\\
+    0& 2004& 3005& 5008\\
+    0& 0& 5.000& 0.0000
+\end{pmatrix}
+\end{align}
+    となる。そして後退代入は$x_3= 0.000, x_2= 2.499, x_1= 3.000$となり、近似解として許容できないような数値が得られる。この計算は前進消去の第1段に問題がある。すなわちこの際のピボット0.001の逆数は、他の成分と比較して相当に大きい、従って第1段の消去後の2行目、3行目においては、1行目からきた数値の影響が大きく、もとからあった数値がほとんど影響していない。たとえば第$(2, 2)$成分は$3.712+ 2000= 2004$と計算されており、もともとの3.712のの持っている桁が3桁が無視されている。そしてその情報落ちで得られた数値を使って第2段消去を行ったため、第$(3, 3), (3, 4)$成分とともに桁落ちが起きている。結果的に情報落ち、桁落ちを含んだ結果を用いて後退代入を行い、全く見当違いの解を算出したわけである。
+    次にこのような問題を避けるため、できるだけ大きなピボットを用いて第1段消去を行うことを考える。それには第1行目と第3行目を交換しておけばよい。そうすると、
+\begin{align}
+\begin{pmatrix}
+    -2.001& 1.072& 5.643& 4.715\\
+    -1.000& 3.712& 4.623& 7.335\\
+    0.001& 2.000& 3.000& 5.001
+\end{pmatrix}
+    &\to
+\begin{pmatrix}
+    -2.000& 1.072& 5.643& 4.715\\
+    0& 3.176& 1.801& 4.977\\
+    0& 2.001& 3.003& 5.003
+\end{pmatrix}
+    &\to 
+\begin{pmatrix}
+    -2.000& 1.072& 5.643& 4.715\\
+    0& 3.176& 1.801& 4.977\\
+    0& 0& 1.868& 1.867
+\end{pmatrix}
+\end{align}
+    これで後退代入を行うと、$x_3= 0.9995, x_2= 1.000, x_1= 0.9985$となる。相対誤差がもっとも大きいのは$x_3$で$x_3- 1/1\approx 1.5\times 10^{-3}$だが、4桁で計算していることを考えると妥当である。
+\end{souexample}
+
+    この例を教訓にすると$a^{(k)}_{(k, k)}\ne 0$であっても次のように行の交換を行うことが推奨される。
+
+    \underline{部分ピボット選択(partial pivoting)}：第$k$段の前進消去の前に
+\begin{equation} \label{eq:2.24}
+    |a^{(k)}_{(p_k, k)}|= \max_{k\le i\le n}|a^{(k)}_{(i, k)}|
+\end{equation}
+    をみたす$p_k\ \ (k\le p_k\le n)$を探して、第$p_k$行と第$k$行を交換する($p_k$が2つ以上ある場合には番号の小さいほうを選択することにする)。このようにすると\eqref{eq:2.19}や\eqref{eq:2.20}は
+\begin{align}
+    a^{(k+ 1)}_{(i, j)}
+    &= a^{(k)}_{(i, j)}- \frac{a^{(k)}_{(i, k)}}{a^{(k)}_{(p_k, k)}}a^{(k)}_{(p_k, j)}\ \ (i= k+ 1, \ldots, n,\ \ j= k+ 1, \ldots, n),\\
+    b^{(k+ 1)}_{(i)}
+    &= b^{(k)}_{(i)}- \frac{a^{(k)}_{(i, k)}}{a^{(k)}_{(p_k, k)}}b^{(k)}_{(p_k)}\ \ (i= k+ 1, \ldots, n)
+\end{align}
+    となるが、定義により$\left|\frac{a^{(k)}_{(i, k)}}{a^{(k)}_{(p_k, k)}}\right|\le 1$なので例\ref{2.4.3}のような問題が生じる可能性を減らすことができる。
+
+
+\section{LU分解とコレスキー分解}
+    引き続き連立一次方程式\eqref{eq:2.18}とそのGaussの消去法を考察する。基本変形は、係数行列に左から基本行列をかける操作として表現できる。これにより、以下で詳しく述べるようにGaussの消去法の計算過程は、係数行列$A$を上三角行列と下三角行列に分解することが同値であることが導かれる。数学的には単なる言い換えであるにすぎないが、数値計算の観点からは、プログラミング向きの表現が得られることや有利なアルゴリズムが設計できるなどの多くの利点がある。
+    この事実を詳しく述べるためにはFrobenius行列$F_i\in \R^{n\times n}\ (1\le k\le n)$を定義しておくと便利である。これは、
+\begin{equation}
+    \bm{f}_k= \begin{pmatrix}0, \ldots, 0, f_{{k+ 1}, k}, \ldots, f_{n, k}\end{pmatrix}^\top\in \R^n
+\end{equation}
+    の形のベクトルに対して、
+\begin{equation}
+    F_k
+    = I -\bm{f}_k e^\top_k
+    = 
+\begin{pmatrix}
+    1& {}& {}& {} {}& \huge{\text{0}}\\
+    {}& \ddots& {} &{} &{}\\
+    {}& {}& 1& {}& {} &{}\\
+    {}& {}& -f_{k+ 1, k}& \ddots& {}\\
+    {}& {}& \vdots& {}& \ddots& {}\\
+    \huge{\text{0}}& {}& -f_{n, k}&{} &{} & 1
+\end{pmatrix}
+\end{equation}
+    で定義されるものである。Frobenius行列の逆行列は、
+\begin{equation} \label{eq:2.27}
+    f^{-1}_k= 
+    I+ \bm{f}_ke^\top_k= 
+\begin{pmatrix}
+    1& {}& {}&{} {}& \huge{\text{0}}\\
+    {}& \ddots& {}& {}& {}\\
+    {}& {}& 1& {}& {}\\
+    {}& {}& f_{k+ 1, k}& \ddots& {}& {}\\
+    {}& {}& \vdots& {}& \ddots& {}\\
+    \huge{\text{0}}& {}& f_{n, k}& {}& {}& {}& 1
+\end{pmatrix}
+\end{equation}
+    である。これは$e^\top_k \bm{f}_k= 0$を用いて
+\begin{equation}
+    (I+ \bm{f}e^\top_k)(I= \bm{f}_ke^\top_k)= I+ \bm{f}_ke^\top_k- \bm{f}_ke^\top_k- \bm{f}_k(e^\top)_k\bm{f}_ke^\top_k= I
+\end{equation}
+    と確かめられる。また
+\begin{equation}
+    F^{-1}_1\cdots F^{-1}_{n- 1}= 
+\begin{pmatrix}
+    1& {}& {}& {}& \huge{\text{0}}\\
+    f_{2, 1}& 1& {}& {}& {}\\
+    \vdots& f_{3, 2}& 1& {}& {}\\
+    \vdots& \vdots& \ddots& \ddots& {}\\
+    f_{n, 1}& f_{n, 2}& \ddots& f_{n, n- 1}& 1
+\end{pmatrix}
+\end{equation}
+
+
+% p29まで終了
+
+
+
+
+
+
+
+\section{一般の場合のLU分解}
+\section{QR分解}
+\section{Schur分解}
+
+\chapter{連立一次方程式と行列のノルム}
+\section{ベクトルのノルム}
+\section{行列のノルム}
+\section{定常反復法}
+\section{安定性と条件数}
+
+\chapter{非線型方程式}
+\section{$C^k$級関数とTaylorの定理}
+\section{二分法}
+\section{反復法と不動点定理}
+\section{ベクトル値関数の微分}
+\section{多変数関数の微分}
+
+\chapter{固有値問題}
+\section{固有値の包み込み}
+\section{冪乗数と逆冪乗数}
+\section{QR法}
+
+\chapter{関数近似}
+\section{ノルム空間}
+\section{Weierstrassの近似定理}
+\section{最良近似多項式}
+\section{最小二乗近似多項式と内積空間}
+\section{直交多項式}
+
+\chapter{補間と積分}
+\section{補間多項式}
+\section{区分的多項式補間}
+\section{Spline補間}
+\section{Newton-Cotes積分公式}
+\section{周期関数と複合台形則}
+\section{Gauss型積分公式}
+
+\chapter{常微分方程式初期値問題}
+\section{微分方程式と基本定理}
+\section{離散変数法の例}
+\section{一段法}
+\section{2段階のRunge-Kutta法の構成}
+\section{一般のRunge-Kutta法}
+\section{刻み幅の自動調節}
+\section{絶対安定領域と硬い問題}
+
+
 \end{document}
