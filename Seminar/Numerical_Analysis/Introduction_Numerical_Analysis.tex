@@ -127,6 +127,20 @@
 \end{equation}
     を満たす実数$y_x$が存在することがわかる。
 
+    現在ほとんどのコンピュータではIEEEの定めたIEEE754とよばれる規格が採用されている。
+%IEEE754に関する詳細を省略
+
+    IEEE754には単に浮動小数点数の規格だけではなく、他にも特殊な数が定められている。説明の便宜上売制度の場合のみを述べる。浮動小数点数系$\mathbb{F}= \mathbb{F}(2, 52, 1022, 1023)$の非零要素は、開区間$(-x_\mathrm{min}, x_\mathrm{\max})$の間に1つも存在しない。IEEE754では絶対値が$x_\mathrm{min}$よりも小さい数を表現するため
+\begin{equation} \label{eq:1.5}
+    y= \pm\left(\frac{d_0}{2^0}+ \frac{d_1}{2^1}+ \cdots+ \frac{d_{51}}{2^{51}}\right)\cdot 2^{-1023},\ \ d_i= 0,1,\ \ (0\le i\le 51)
+\end{equation}
+    の形の数が扱える。\eqref{eq:1.5}の形の数を非正規化数という。それに対して\eqref{eq:1.1}, \eqref{eq:1.2}で定義さえる浮動小数点数は、正規化された浮動小数点数とよばれる。非正規化数全体のなす集合を$\mathbb{Y}$とかく。$\mathbb{Y}$の要素の中で絶対値が最小の正数は$y_\mathrm{max}= 2^{-51- 1023}= 4.9406\times 10^{-324}$、絶対値が最大の正数は$y_\mathrm{max}= (2- 2^{-51})\times 2^{-1023}$である。当然$y_\mathrm{max}= 2^{-1022}- 2^{-1074}< x_\mathrm{min}$であるから、$\mathbb{Y}\subset (-x_\mathrm{min}, x_\mathrm{min})$となっている。これにより倍精度の演算では、計算結果$\tilde{x}$が、$|\tilde{x}|\le \frac{1}{2}y_\mathrm{min}$となった場合に、最近偶数への丸めを適用する限り、$\tilde{x}$は0に丸められることがある。それ以外の場合にはオーバーフローしない限り、$\tilde{x}$は、$\mathbb{Y}\cup \mathbb{F}\setminus \{0\}$の要素に丸められる。ところで$\mathbb{Y}$の要素は、絶対値が小さくにつれて有効桁数も少なくなる。とくに$y_\mathrm{min}$の有効桁数は1桁である。
+
+    またIEEE754には、オーバーフローを起こした際に、計算を停止せず、その結果を表現するための$\type{+inf}$や$\type{-inf}$という特別な数字が定義されている。これらは数学における$+\infty$や$-\infty$と同じような扱いができるように定められているので計算の途中でオーバーフローが起こっても、最終的な結果は、浮動小数点数になる場合がある。これ以外にも$0/0$や$\sqrt{-1}$などの結果を表現するために$\type{NaN}$\footnote{not a number}が定義されている。
+
+
+
+
 \section{浮動小数点数の演算}
     浮動小数点数系$\mathbb{F}= \mathbb{F}(\beta, n, L, U)$において、四則演算は次のようになされていると考えてよい。2つの数$x= \xi\cdot \beta^l, y= \eta\cdot \beta^m$が与えられたとする。
 
@@ -280,11 +294,103 @@
 \end{equation}
     となるから、$A$は対角行列$B= \diag{(\lambda_i)}$と相似である。
     このことを$A$は\underline{対角化可能}であるという。しかし固有ベクトルの取り方を少し工夫すると、もっと便利な表現が得られる。それには$\lambda_j\ne \lambda_k$ならば$\bm{v}_j$と$\bm{v}_k$が直交することに注意する。
-    実際$\langle{A\bm{v}_j, \bm{v}_k}\rangle= \lambda_j\langle{\bm{v}_j, \bm{v}_k}\rangle$かつ$\langle{\bm{v}_j, A\bm{v}_k}\rangle= \bar{\lambda_k}\langle{\bm{v}_j, \bm{v}_k}\rangle$であるが、$A$はHermit行列であるから
+    実際$\langle{A\bm{v}_j, \bm{v}_k}\rangle= \lambda_j\langle{\bm{v}_j, \bm{v}_k}\rangle$かつ$\langle{\bm{v}_j, A\bm{v}_k}\rangle= \bar{\lambda_k}\langle{\bm{v}_j, \bm{v}_k}\rangle$であるが、$A$はHermit行列であるから$\langle{A\bm{v}_j, \bm{v}_k}\rangle= \langle{\bm{v}_j, A\bm{v}_k}\rangle$かつ$\lambda_k$は実数なので、$\bar{\lambda_k}= \lambda_k$。ゆえに$(\lambda_j- \lambda_k)\langle{\bm{v}_j, \bm{v}_k}\rangle= 0$。すなわち$\langle{\bm{v}_j, \bm{v}_k}\rangle= 0$を得る。そこで各固有ベクトルを正規化して、$\bm{u}_j= \norm{\bm{v}_j}^{-1}_2\bm{v}_j$とおき、さらに$U= (\bm{u}_1, \ldots, \bm{u}_n)\in \C^{n\times n}$と定義する。各$\bm{u}_j$が$\lambda_j$に対応する固有ベクトルであることに変わりはないので、$AU= UB$。すなわち$A= UBU^{-1}$を得る。しかしながらその構成から明らかなように、
+\begin{equation} \label{eq:2.7}
+    U^*U= (\bm{u}^*_i\bm{u}_j)= I,\ \ UU^*= (U^*U)^*= I
+\end{equation}
+    であるから$U^{-1}= U^*$であり、したがって$A$は
+\begin{equation} \label{eq:2.8}
+    B= U^*AU
+\end{equation}
+    とかけるのである。一般に\eqref{eq:2.7}をみたす行列$U$を\underline{Unitary行列}とよぶ。Unitary行列は、各行が大きさ1であり、異なる行同士が直交するような行列である。ここで考察した事実をまとめると次のようになる。
 
+    Hermit行列$A$が相異なる$n$個の固有値をもつならば、正規化した固有ベクトルを並べてできたUnitary行列$U$によって$A$は\eqref{eq:2.8}の形に対角化可能である。
+    $A$の固有ベクトルは$\C^n$の基底を張る。この性質は一般のHermit行列に対しても成立する。
 
+\begin{souprop}{a} \label{prop:直交基底}
+    Hermit行列$A\in \C^{n\times n}$は$U^*AU= \diag{(\lambda_i)}$の形に対角化可能である。ここで$\lambda_1, \ldots, \lambda_n$は$A$の固有値、$U$はUnitary行列であり、その第$j$列は$\lambda_j$に対応する固有ベクトル$\bm{u}_j$である。とくに$A$の固有ベクトルは互いに直行し、$\C^n$の基底となる。
+\end{souprop}
 
-\newpage
+    なお$\C^n$の基底$\{\bm{v}_1, \ldots, \bm{v}_n\}$について、任意の2つのベクトルが直交するとき、これを\underline{直交基底}という。さらに各ベクトルの長さが1のとき、\underline{正規直交基底}という。上の命題\ref{prop:直交基底}における$\{\bm{u}_1, \ldots, \bm{u}_n\}$は、正規直交基底である。
+    Hermit行列$A$の固有値がすべて生のとき、$A$は\underline{正定値(正値)}であるといい、$A$を\underline{正定値(正値)Hermit行列}という。Hermit行列$A$が正定値であるための必要十分条件は、
+\begin{equation}
+    \langle{A\bm{x}, \bm{x}}\rangle> 0\ \ (\bm{x}\in \C^n,\ \bm{x}\ne \bm{0})
+\end{equation}
+    が成り立つことである。なぜなら任意の$\bm{x}(\ne \bm{0})\in \C^n$を、$A$の固有ベクトル$\bm{v}_1, \ldots, \bm{v}_n$を基底として、$\bm{x}= c_1\bm{v}_1+ c_2\bm{v}_2+ \cdots+ c_n\bm{v}_n$と表現すると、直交性などを使って$\langle{A\bm{x}, \bm{x}}\rangle= \lambda_1|c_1|^2+ \cdots+ \lambda_n|c_n|^2$を得る。したがって$\lambda_1, \ldots, \lambda_n$がすべて正ならば、\eqref{eq:2.9}が成り立つ。一方\eqref{eq:2.9}が成り立つならば、$\bm{x}= \bm{v}_j$と選ぶことで、対応する固有値$\lambda_j$が正であることがわかる。Hermit行列$A$の固有値がすべて非負のとき、$A$を\underline{半正定値(半正値)Hermit行列}という。Hermit行列$A$が半正値であるための必要十分条件が、
+\begin{equation} \label{eq:2.10}
+    \langle{A\bm{x}, \bm{x}}\rangle\ge 0\ \ (\bm{x}\in \C^n,\ \bm{x}\ne \bm{0})
+\end{equation}
+    であることは、上と同様に確かめられる。一般の\footnote{Hermit性を仮定しない}$A\in \C^{n\times n}$に対して、$B= A^*A$と定義すると、
+\begin{equation}
+    \langle{B\bm{x}, \bm{y}}\rangle
+    = \langle{A^*A\bm{x}, \bm{y}}\rangle
+    = \langle{A\bm{x}, A\bm{y}}\rangle
+    = \langle{A\bm{x}, B\bm{y}}\rangle
+\end{equation}
+    なので$B$はHermit行列となる。
+\begin{equation}
+    \langle{B\bm{x}, \bm{x}}\rangle
+    = \langle{A\bm{x}, A\bm{x}}\rangle> 0
+    \ \ (\bm{x}\in \C^n,\ A\bm{x}\ne \bm{0})
+\end{equation}
+    なので$B$は半正定値Hermit行列である。とくに$A$が正則ならば、$B$は半正定値Hermit行列である。$C= AA^*$についても同様の事実が成り立つ。
+    $A\in \C^{n\times n}$と$1\le k\le n- 1$に対して、
+\begin{equation}
+    A_k
+    =
+\begin{pmatrix}
+    a_{1, 1}& \cdots& a_{1, k}\\
+    \vdots& \ddots& \vdots\\
+    a_{k, 1}& \cdots& a_{k, k}
+\end{pmatrix}
+\end{equation}
+    を$k$次首座小行列という。以下では表現の便宜上$k= n$の場合も、首座小行列に含める。首座小行列の行列式を\underline{首座小行列式}という。$A$が正定値Hermit行列ならば、$A$の任意の首座小行列も正定値Hermit行列となる。
+    $A\in \R^{n\times n}$がHermit行列のとき、$A$を\underline{実対称行列}という。実対称行列を扱う場合は、内積として$\R^n$のそれ、すなわち
+\begin{equation}
+    \langle{\bm{x}, \bm{y}}\rangle
+    = \bm{x}\cdot \bm{y}
+    = \bm{y}^\top \bm{x}
+    = \sum_{i= 1}^n x_iy_i\ \ (\bm{x}= (x_i), \bm{y}= (y_i)\in \R^n)
+\end{equation}
+    を考えればよい。これは実空間における次の内積の公理を満たす。
+\begin{enumerate}
+    \item $\langle{\bm{x}, \bm{x}}\rangle\ge 0\ \ (\bm{x}\in \R^n),\ \ \langle{\bm{x}, \bm{x}}\rangle= 0\iff \bm{x}= \bm{0}$
+    \item $\langle{\bm{x}, \bm{y}}\rangle= \langle{\bm{y}, \bm{x}}\rangle\ \ (\bm{x}, \bm{y}\in \R^n)$
+    \item $\langle{\bm{x}+ \bm{y}, \bm{z}}\rangle= \langle{\bm{x}, \bm{z}}\rangle+ \langle{\bm{y}, \bm{z}}\rangle,\ \ \langle{\alpha\bm{x}, \bm{y}}\rangle= \alpha\langle{\bm{x}, \bm{y}}\rangle,\ \ (\bm{x}, \bm{y}\in \R^n, \alpha\in \R)$
+\end{enumerate}
+    \underline{正定値実対称行列}および\underline{半正定値実対称行列}の意味は自明であろう。また$U\in \R^{n\times n}$がUnitary行列のとき、$U$を\underline{直交行列}という。すなわち
+\begin{equation} \label{eq:2.12}
+    U^\top U= I,\ \ UU^\top= I
+\end{equation}
+    をみたす$U\in \R^{n\times n}$を直行行列という。
+    一般の$A\in \R^{n\times n}$に対して、$A^\top A$と$AA^\top $が、半正定値実対称行列となることは、前と同様である。とくに$A$が正則ならば、これらは正定値実対称行列である。
+
+\section{優対角行列と既約行列}
+    $A= (a_{i, j})\in \C^{n\times n}$が、
+\begin{equation} \label{eq:2.13}
+    |a_{i, i}|\ge \sum_{j= 1,\ \ j\ne i}^n |a_{i, j}|\ \ (i= 1, \ldots, n)
+\end{equation}
+    をみたすとき、$A$を\underline{優対角(対角優位)行列}という。\eqref{eq:2.13}においてすべての$i$で$\ge$のかわりに$>$が成り立つ場合、$A$を\underline{狭義優対角(狭義対角優位)}行列という。さらに正の対角成分を持つ対角行列$D= \diag{(d_i)}$で$AD$が狭義優対角になるようなものが存在するとき、
+\begin{equation}
+    |a_{i, i}|d_i> \sum_{j= 1,\ \ j\ne i}^n |a_{i, j}|d_j\ \ (i= 1, \ldots, n)
+\end{equation}
+    をみたす正数$d_1, \ldots, d_n$が存在するとき、$A$を\underline{一般化狭義優対角行列}とよぶ。狭義優対角行列は、一般化狭義優対角行列である。
+    $A= (a_{i, j})$が\underline{既約優対角(既約対角優位)行列}であるとは
+\begin{equation} \label{eq:2.14}
+    Aは既約であり、かつ優対角行列
+\end{equation}
+\begin{equation} \label{eq:2.15}
+    少なくとも1つのk\in \N_nで狭義不等式|a_{k, k}|> \sum_{j\ne k}|a_{k, j}|が成立
+\end{equation}
+    の2つが同時に成り立つときをいう。既約優対角行列という言葉から直接想像される\eqref{eq:2.14}のみでなく、\eqref{eq:2.15}も条件として要請されていることに注意しなければならない。次の命題は基本的であり、応用上も相当に重要であるが、通常線型代数学の講義では扱われない。
+\begin{souprop}{a}
+    一般化狭義優対角行列と既約優対角行列は正則である。
+\end{souprop}
+\begin{proof}
+    $A$が既約優対角行列の場合を背理法で示す。$A$が正則でないと仮定すると、$A\bm{x}= \bm{0}$となる$\bm{x}= (x_i)\ne \bm{0}$が存在する。$J= \{k\in \N_n;\ |x_k|= \max_{1\le i\le n} |x_i|\}$とおいて、$J= \N_n$と$J\subset \N_n(\iff J\subset \N_nかつJ\ne \N_n)$で場合分けを行う。
+\end{proof}
+
+% p19までは終わり
 
 \section{Gaussの消去法}
     連立一次方程式
@@ -344,8 +450,22 @@
 
 
 
-
-
+% 何の定理・証明？
+\begin{southm}{a}
+    $A\in \R^{n\times n}$を係数行列とする連立一次方程式にGaussの消去法を適用した際に、
+ \begin{equation} \label{eq:2.22}
+    a^{(1)}_{(1, 1)}\ne 0,\ a^{(2)}_{(2, 2)}\ne 0,\ \ldots,\ a^{(n)}_{(n, n)}\ne 0
+ \end{equation}
+    が成り立つための必要十分条件は、$A$のすべての首座小行列\eqref{eq:2.21}が正則であることである。
+\end{southm}
+\begin{proof}
+    $A_1= (a_{(1, 1)})= (a^{(1)}_{(1, 1)})$なので、$(a^{(1)}_{(1, 1)})\ne 0$と$A_1$が正則であることは同値である。次に
+\begin{equation} \label{eq:2.23}
+    a^{(1)}_{(1, 1)}\ne 0,\ a^{(2)}_{(2, 2)}\ne 0,\ \ldots,\ a^{(l)}_{(l, l)}\ne 0\iff A_1,\ \ldots,\ A_nが正則
+\end{equation}
+    という命題を考える。\eqref{eq:2.23}が$l= 1,\ 2,\ \ldots, k\ \ (1\le k\le n- 1)$に対して成立すると仮定したとき、$l= k+ 1$が成立することを確かめれば、帰納法より、定理の主張が証明できたことになる。
+    第$k- 1$段の消去の後には、係数行列は
+\end{proof}
 
 
 
@@ -357,10 +477,6 @@
 
 
 
-
-\section{Hermit行列と実対称行列}
-\section{優対角行列と既約行列}
-\section{Gaussの消去法}
 
     % p25の行列
 \begin{equation}
@@ -534,7 +650,7 @@ A^{(k)}_{(k+ 1)}=
 \end{equation}
 
 
-% p29まで終了
+
 
 
 
