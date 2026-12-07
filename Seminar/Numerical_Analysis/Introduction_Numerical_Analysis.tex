@@ -166,14 +166,17 @@
 
 \chapter{連立一次方程式と行列の分解}
 \section{連立方程式とCramerの公式}
-    $n$変数の一次連立方程式
-\begin{equation}
+    $n$変数$x_1, \ldots, x_n$の一次連立方程式
+\begin{equation} \label{eq:2.1}
 \begin{cases}
     a_{1, 1}x_1+ a_{1, 2}x_2+ \cdots+ a_{1, n}x_n= b_1\\
     a_{2, 1}x_1+ a_{2, 2}x_2+ \cdots+ a_{2, n}x_n= b_2\\
     \vdots\\
     a_{n, 1}x_1+ a_{n, 2}x_2+ \cdots+ a_{n, n}x_n= b_n
-\end{cases}\iff 
+\end{cases}
+\end{equation}
+    を解く問題を考える。ただし各係数$a_{i, j}, b_i$は与えられているものとする。このような問題を考察するときはベクトルと行列を用いて、\eqref{eq:2.2}のように書くことができる。
+\begin{equation} \label{eq:2.2}
 \begin{pmatrix}
     a_{1, 1}& a_{1, 2}& \cdots& a_{1, n}\\
     a_{2, 1}& a_{2, 2}& \cdots& a_{2, n}\\
@@ -188,9 +191,9 @@
     %     a_{(n, 1)}& \cdots& a_{(n, n)}    
     % \end{pmatrix}
 \end{equation}
-    をみたすベクトル$\bm{x}= (x_i)\in \C^n$を求める問題を考える。$\forall \bm{b}$に対して一意な解$\bm{x}$を持つための$A$の条件を考える。$A$についての必要十分条件は以下の\ref{eq:連立方程式を解くための条件：逆行列が存在}, \ref{eq:連立方程式を解くための条件：行列式が0以外}, \ref{eq:連立方程式を解くための条件：0ベクトル}のいずれかが成り立つこと。    
+    をみたすベクトル$\bm{x}= (x_i)\in \C^n$を求める問題を考える。$\forall \bm{b}$に対して一意な解$\bm{x}$を持つための$A$の条件を考える。$A$についての必要十分条件は以下の\ref{eq:連立方程式を解くための条件：逆行列が存在}, \ref{eq:連立方程式を解くための条件：行列式が0以外}, \ref{eq:連立方程式を解くための条件：0ベクトル}のいずれかが成り立つことであり、このような$A$を\underline{正則(非特異)}であるという。    
 \begin{souanswer}
-    \underline{Review(線形代数)}：
+    \underline{Review($A\bm{x}= \bm{b}$が一意的な解をもつ$A$の条件)}：
     連立方程式$A\bm{x}= \bm{b}$が一意的な解$\bm{x}$を持つための行列$A$の条件
 \begin{enumerate}
     \item $\exists A^{-1} \st AA^{-1}= A^{-1}A= I$ \label{eq:連立方程式を解くための条件：逆行列が存在}
@@ -198,10 +201,8 @@
     \item $A\bm{y}= \bm{0}\Rightarrow \bm{y}= \bm{0}$ \label{eq:連立方程式を解くための条件：0ベクトル}
 \end{enumerate}
 \end{souanswer}
-
-
-
-    あるいは同じことであるが$\N_n= \{1, \ldots, n\}$から$\N_n$への全単射写像$\sigma$を考えるといってもよい。このような$\sigma$を$\N_n$上の\underline{置換}という。$\N_n$上の置換全体の集合を$\Sigma_n$とかく。このとき$A$の行列式は、
+    これらの関係は線型代数で既習であるから、ここで証明を述べることはしない。
+    \eqref{eq:連立方程式を解くための条件：逆行列が存在}の条件を満たす行列$A^{-1}$を$A$の\underline{逆行列}という。逆行列は存在すれば一意である。$\det{A}$は$A$の行列式を表す。その定義を復習しておこう。$1, \ldots, n$を並べ替えてできる数列を$\sigma(1), \ldots, \sigma(n)$とする。あるいは同じことであるが$\N_n= \{1, \ldots, n\}$から$\N_n$への全単射写像$\sigma$を考えるといってもよい。このような$\sigma$を$\N_n$上の\underline{置換}という。$\N_n$上の置換全体の集合を$\Sigma_n$とかく。このとき$A$の行列式は、
 \begin{equation}
     \det{A}:= \sum_{\sigma\in \Sigma_n} (-1)^{m_\sigma} a_{\sigma(1), 1}a_{\sigma(2), 2}\cdots a_{\sigma(n), n}
 \end{equation}
@@ -227,12 +228,60 @@
 \end{equation}
     となるが、各$\det{A}_{(1, j)}$を計算するためには、$d_{n- 1}$回の計算が必要であるため、$d_n= n(d_{n- 1}+ 1)$という関係が成り立つ。一方$d_2= 2\times (d_{2- 1}+ 1)= 2\times (d_1+ 1)= 2$
 
+%p12の計算機epsilonの話
+    数値計算に行列式$\det{A}$をそのまま使うことは推奨できない。実際$A= (a_{i, j})\in \C^{n\times n}$に対して
+\begin{equation}
+    \det{(\epsilon A)}= 
+    \begin{pmatrix}
+        \epsilon a_{1, 1}& \cdots& \epsilon a_{1, n}\\
+        \vdots& \ddots& \vdots\\
+        \epsilon a_{n, 1}& \cdots& \epsilon a_{n, n}
+    \end{pmatrix}= 
+    \epsilon^n \det{A}
+\end{equation}
+    なので、たとえば$\epsilon= 10^{-1}, n= 20$だと、$\det{(\epsilon A)}= 10^{-20}\det{A}$である。すなわち$\det{A}= 10$の場合でも$\det{(\epsilon A)}= 10^{-19}$となってしまい、この絶対値は計算機イプシロンよりも小さい。したがってこれで$\det{(\epsilon A)}$を判断することは難しい。
 
-
-
-
-
-
+    なお行列が与えられたとき、それが正則か特異かを判定することは一般的に難しい。行列式を定義通りに計算し、それが0になるか否かを調べることは現実な方法ではないことは上で見た通りである。より一般の場合を考える前に、正則性をただちに判断できる行列の型をあげる。
+    非対角成分がすべて0である行列を\underline{対角行列}といい、
+\begin{equation}
+    D
+    = \diag{(d_i)}
+    =
+    \begin{pmatrix}
+        d_1& {}& \huge{\text{0}}\\
+        {}& \ddots& {}\\
+        \huge{\text{0}}& {}& d_n
+    \end{pmatrix}
+\end{equation}
+    と表す。対角成分の逆行列$D^{-1}= \diag{(d^{-1}_i)}$と計算できるので、対角成分がすべて非零のときのみ正則となる。
+    つぎに$A= (a_{i,j})$について、$i> j$では$a_{i, j}= 0$のとき、すなわち
+\begin{equation}
+    A
+    =
+    \begin{pmatrix}
+    a_{1, 1}& a_{1, 2}& {}& a_{1, n}\\
+    {}& a_{2, 2}& {}& \vdots\\
+    {}& {}& \ddots& \vdots\\
+    \huge{\text{0}}& {}& {}& a_{n, n}
+    \end{pmatrix}
+\end{equation}
+    の形のとき、$A$を\underline{上三角行列}であるという。とくに対角成分がすべて1のとき、\underline{単位上三角行列}という。一方で$i< j$では$a_{i, j}= 0$のとき、すなわち
+\begin{equation}
+    A
+    =
+    \begin{pmatrix}
+        a_{1, 1}& {}& {}& \huge{\text{0}}\\
+        a_{2, 1}& a_{2, 2}& {}& {}\\
+        \vdots& {}& \ddots& {}\\
+        a_{n, 1}& \cdots& \cdots& a_{n, n}
+    \end{pmatrix}
+\end{equation}
+    の形の行列を\underline{下三角行列}という。対角成分がすべて1のときは\underline{単位下三角行列}という。上三角行列と下三角行列をあわせて\underline{三角行列}という。
+    $A$が三角行列ならば、
+\begin{equation}
+    \det{A}= a_{1, 1}a_{2, 2}\cdots a_{n, n}
+\end{equation}
+    なので、三角行列が正則であるための必要十分条件は、対角成分と同様に対角成分に零がないことである。
 
 
 \section{Hermit行列と実対称行列}
@@ -745,6 +794,50 @@ A^{(k)}_{k+ 1}=
 
 
 \section{一般の場合のLU分解}
+    この節では、行列$A$は正則とするが、\eqref{eq:2.22}を仮定せず、連立一次方程式\eqref{eq:2.18}に対する部分ピボット選択付きのGaussの消去法を考察する。とくにこの場合も定理\ref{thm:2.5.1}と同様の分解が可能であることを示す。
+    $\sigma$を$\N_n= \{1, \ldots, n\}$上の置換とするとき、
+\begin{equation} \label{eq:2.37}
+    P= (\bm{e}_{\sigma(1)}, \ldots, \bm{e}_{\sigma(n)})\in \R^{n\times n}
+\end{equation}
+    の形の行列を置換$\sigma$に対応する\underline{置換行列}という。すなわち置換行列とは各行と各列に1がちょうど1つあり、残りの成分はすべて0であるような行列である。置換行列$P$とその転置行列は、
+\begin{equation}
+    P^\top P= PP^\top= I
+\end{equation}
+    をみたす。すなわち、$P^{-1}= P^\top$である。\eqref{eq:2.37}の$P$は、
+\begin{equation} \label{eq:2.38}
+    P= \begin{pmatrix}\bm{e}^\top_{\sigma^{-1}(1)}\\ \vdots\\ \bm{e}^\top_{\sigma^{-1}(n)}\end{pmatrix}
+\end{equation}
+    とも表現できる。実際$k$を固定して$l= \sigma(k)$とすると、$\bm{e}^\top_{\sigma^{-1}(i)}\bm{e}_k= 0\ \ (i\ne k),\ \bm{e}^\top_{\sigma^{-1}(l)}\bm{e}_k= 1$なので、
+\begin{equation}
+    \begin{pmatrix}\bm{e}^\top_{\sigma^{-1}(1)}\\ \vdots\\ \bm{e}^\top_{\sigma^{-1}(n)}\end{pmatrix}\bm{e}_k
+    = \begin{pmatrix}\bm{e}^\top_{\sigma^{-1}(1)}\bm{e}_k\\ \vdots\\ \bm{e}^\top_{\sigma^{-1}(n)}\bm{e}_k\end{pmatrix}
+    = \bm{e}_l
+    = \bm{e}_{\sigma(k)}
+\end{equation}
+    をえる。すなわち\eqref{eq:2.38}の第$k$列が$\bm{e}_{\sigma(k)}$となるので、これは\eqref{eq:2.37}の右辺
+% p35まで終了
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \section{QR分解}
 \section{Schur分解}
 
