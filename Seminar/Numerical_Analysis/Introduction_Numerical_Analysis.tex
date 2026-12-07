@@ -74,7 +74,7 @@
 \begin{equation} \label{eq:1.3}
     \tilde{x}= \sigma\left(\frac{d_0}{\beta^0}+ \cdots+ \frac{d_n}{\beta^n}+ \frac{d_{n+ 1}}{\beta^{n+ 1}}+ \cdots\right)\cdot \beta^m
 \end{equation}
-    の形で表されているとする。  $\sigma$は-1か1であり、$-L\le m\le U$が成り立つとする。
+    の形で表されているとする。  $\sigma$は$-1$か1であり、$-L\le m\le U$が成り立つとする。
     このとき$\tilde{x}$の近似値として
 \begin{equation}
     x= \sigma\left(\frac{d_0}{\beta^0}+ \cdots+ \frac{d_n}{\beta^n}\right)\cdot \beta^m
@@ -89,7 +89,7 @@
         d_n+ 1;\ d_{n+ 1}\ge \frac{\beta}{2}
     \end{cases}
 \end{align}
-    を採用する方法を\underline{四捨五入(($\beta/2- 1$)捨($\beta/2$)1入)}という。四捨五入は$\tilde{x}$の近似値として$|x- \tilde{x}|$の値が最小になるような$x$を採用していることになる\footnote{すなわち$x\in \R \st |x- \tilde{x}|= \min_{y\in \mathbb{F}} |y- \tilde{x}|$}。
+    を採用する方法を\underline{四捨五入(($\beta/2- 1$)捨($\beta/2$)入)}という。四捨五入は$\tilde{x}$の近似値として$|x- \tilde{x}|$の値が最小になるような$x$を採用していることになる\footnote{すなわち$x\in \R \st |x- \tilde{x}|= \min_{y\in \mathbb{F}} |y- \tilde{x}|$}。
     とくに$\tilde{x}$が$x_1$と$x_2$の中間の値\footnote{$d_{n+ 1}= \beta/2, d_{n+ 2}= d_{n+ 3}= \cdots= 0$}の場合は、
 \begin{align}
     x_1
@@ -169,20 +169,20 @@
     $n$変数の一次連立方程式
 \begin{equation}
 \begin{cases}
-    a_{(1,1)}x_1+ a_{(1, 2)}x_2+ \cdots+ a_{(1, n)}x_n= b_1\\
-    a_{(2,1)}x_1+ a_{(2, 2)}x_2+ \cdots+ a_{(2, n)}x_n= b_2\\
+    a_{1, 1}x_1+ a_{1, 2}x_2+ \cdots+ a_{1, n}x_n= b_1\\
+    a_{2, 1}x_1+ a_{2, 2}x_2+ \cdots+ a_{2, n}x_n= b_2\\
     \vdots\\
-    a_{(n,1)}x_1+ a_{(n, 2)}x_2+ \cdots+ a_{(n, n)}x_n= b_n
+    a_{n, 1}x_1+ a_{n, 2}x_2+ \cdots+ a_{n, n}x_n= b_n
 \end{cases}\iff 
 \begin{pmatrix}
-    a_{(1, 1)}& a_{(1, 2)}& \cdots& a_{(1, n)}\\
-    a_{(2, 1)}& a_{(2, 2)}& \cdots& a_{(2, n)}\\
+    a_{1, 1}& a_{1, 2}& \cdots& a_{1, n}\\
+    a_{2, 1}& a_{2, 2}& \cdots& a_{2, n}\\
     \vdots& \vdots& \ddots& \vdots\\
-    a_{(n, 1)}& a_{(n, 2)}& \cdots& a_{(n, n)}
+    a_{n, 1}& a_{n, 2}& \cdots& a_{n, n}
 \end{pmatrix}\begin{pmatrix}x_1\\ x_2\\ \vdots\\ x_n\end{pmatrix}= \begin{pmatrix}b_1\\ b_2\\ \vdots\\ b_n\end{pmatrix}\iff A\bm{x}= \bm{b}
     % ただしA= 
     % \begin{pmatrix}
-    %     a_{(1, 1)}& \cdots& a_{(1, n)}\\
+    %     a_{1, 1}& \cdots& a_{(1, n)}\\
     %     a_{(2, 1)}& \cdots& a_{(2, n)}\\
     %     \vdots& \ddots& \vdots\\
     %     a_{(n, 1)}& \cdots& a_{(n, n)}    
@@ -190,7 +190,7 @@
 \end{equation}
     をみたすベクトル$\bm{x}= (x_i)\in \C^n$を求める問題を考える。$\forall \bm{b}$に対して一意な解$\bm{x}$を持つための$A$の条件を考える。$A$についての必要十分条件は以下の\ref{eq:連立方程式を解くための条件：逆行列が存在}, \ref{eq:連立方程式を解くための条件：行列式が0以外}, \ref{eq:連立方程式を解くための条件：0ベクトル}のいずれかが成り立つこと。    
 \begin{souanswer}
-    \underline{Review(線形代数)：}
+    \underline{Review(線形代数)}：
     連立方程式$A\bm{x}= \bm{b}$が一意的な解$\bm{x}$を持つための行列$A$の条件
 \begin{enumerate}
     \item $\exists A^{-1} \st AA^{-1}= A^{-1}A= I$ \label{eq:連立方程式を解くための条件：逆行列が存在}
@@ -223,7 +223,7 @@
     $n$次正方行列の行列式を求めるために必要な演算の回数を$d_n$とする。
     $A$から第$i$行、第$j$列を除いて得られる行列を$A_{i, j}$とかく。$\det{A}$を第$i$行で展開すると、
 \begin{equation}
-    \det{A}= a_{(1, 1)}\det{A_{(1, 1)}}+ \cdots+ a_{(1, n)}\det{A_{(1, n)}}
+    \det{A}= a_{1, 1}\det{A_{1, 1}}+ \cdots+ a_{1, n}\det{A_{1, n}}
 \end{equation}
     となるが、各$\det{A}_{(1, j)}$を計算するためには、$d_{n- 1}$回の計算が必要であるため、$d_n= n(d_{n- 1}+ 1)$という関係が成り立つ。一方$d_2= 2\times (d_{2- 1}+ 1)= 2\times (d_1+ 1)= 2$
 
@@ -313,7 +313,7 @@
 
     なお$\C^n$の基底$\{\bm{v}_1, \ldots, \bm{v}_n\}$について、任意の2つのベクトルが直交するとき、これを\underline{直交基底}という。さらに各ベクトルの長さが1のとき、\underline{正規直交基底}という。上の命題\ref{prop:直交基底}における$\{\bm{u}_1, \ldots, \bm{u}_n\}$は、正規直交基底である。
     Hermit行列$A$の固有値がすべて生のとき、$A$は\underline{正定値(正値)}であるといい、$A$を\underline{正定値(正値)Hermit行列}という。Hermit行列$A$が正定値であるための必要十分条件は、
-\begin{equation}
+\begin{equation} \label{eq:2.9}%?これで合ってる？
     \langle{A\bm{x}, \bm{x}}\rangle> 0\ \ (\bm{x}\in \C^n,\ \bm{x}\ne \bm{0})
 \end{equation}
     が成り立つことである。なぜなら任意の$\bm{x}(\ne \bm{0})\in \C^n$を、$A$の固有ベクトル$\bm{v}_1, \ldots, \bm{v}_n$を基底として、$\bm{x}= c_1\bm{v}_1+ c_2\bm{v}_2+ \cdots+ c_n\bm{v}_n$と表現すると、直交性などを使って$\langle{A\bm{x}, \bm{x}}\rangle= \lambda_1|c_1|^2+ \cdots+ \lambda_n|c_n|^2$を得る。したがって$\lambda_1, \ldots, \lambda_n$がすべて正ならば、\eqref{eq:2.9}が成り立つ。一方\eqref{eq:2.9}が成り立つならば、$\bm{x}= \bm{v}_j$と選ぶことで、対応する固有値$\lambda_j$が正であることがわかる。Hermit行列$A$の固有値がすべて非負のとき、$A$を\underline{半正定値(半正値)Hermit行列}という。Hermit行列$A$が半正値であるための必要十分条件が、
@@ -358,6 +358,34 @@
     \item $\langle{\bm{x}, \bm{y}}\rangle= \langle{\bm{y}, \bm{x}}\rangle\ \ (\bm{x}, \bm{y}\in \R^n)$
     \item $\langle{\bm{x}+ \bm{y}, \bm{z}}\rangle= \langle{\bm{x}, \bm{z}}\rangle+ \langle{\bm{y}, \bm{z}}\rangle,\ \ \langle{\alpha\bm{x}, \bm{y}}\rangle= \alpha\langle{\bm{x}, \bm{y}}\rangle,\ \ (\bm{x}, \bm{y}\in \R^n, \alpha\in \R)$
 \end{enumerate}
+%     また
+% \begin{equation}
+%     \norm{\bm{x}}_2= \sqrt{\langle{\bm{x}, \bm{x}}\rangle}= \sqrt{|x_1|^2+ \cdots+ |x_n|^2}
+% \end{equation}
+%     はベクトル$\bm{x}= (x_i)$の長さを表す。なお$|z|$は複素数$z= u+ vi\ \ (u, v\in \R)$の絶対値$|z|= \sqrt{u^2+ v}$を意味し、とくに$|z|^2= z\bar{z}$である。
+%     $\bm{x}\in \C\setminus \{\bm{0}\}= \{\bm{x}\in \C^n;\ \bm{x}\ne \bm{0}\}$に対して、
+% \begin{equation}
+%     \bm{y}= \frac{1}{\norm{\bm{x}}}\bm{x}
+% \end{equation}
+%     で定義される$\bm{y}$を$\bm{x}$の\underline{正規化}という。この$\bm{y}$は$\norm{y}= 1$をみたす。
+%     $\bm{x}, \bm{y}\in \C^n\setminus \{\bm{0}\}$が
+% \begin{equation}
+%     \langle{\bm{x}, \bm{y}}\rangle= 0
+% \end{equation}
+%     をみたすとき、$\bm{x}$と$\bm{y}$は\underline{直交する}という。一般に$A= (a_{i, j})\in \C^{n\times n}$に対して、
+% \begin{equation}
+%     \langle{A\bm{x}, \bm{y}}\rangle= \langle{\bm{x}, A^*\bm{y}}\rangle\ \ (\bm{x}, \bm{y}\in \C)
+% \end{equation}
+%     が成り立つ。
+%p14の途中
+
+
+
+
+
+
+
+%p16くらい？
     \underline{正定値実対称行列}および\underline{半正定値実対称行列}の意味は自明であろう。また$U\in \R^{n\times n}$がUnitary行列のとき、$U$を\underline{直交行列}という。すなわち
 \begin{equation} \label{eq:2.12}
     U^\top U= I,\ \ UU^\top= I
@@ -388,16 +416,31 @@
 \end{souprop}
 \begin{proof}
     $A$が既約優対角行列の場合を背理法で示す。$A$が正則でないと仮定すると、$A\bm{x}= \bm{0}$となる$\bm{x}= (x_i)\ne \bm{0}$が存在する。$J= \{k\in \N_n;\ |x_k|= \max_{1\le i\le n} |x_i|\}$とおいて、$J= \N_n$と$J\subset \N_n(\iff J\subset \N_nかつJ\ne \N_n)$で場合分けを行う。
+\begin{enumerate}
+    \item $J= \N_n$の場合：このとき$|x_1|= \cdots= |x_n|(\ne 0)$である。$A\bm{x}= \bm{0}$の第$i$成分は、$a_{i, i}x_i+ \sum_{j\ne i} a_{i, j}x_j= 0$なので、したがって
+\begin{equation}
+    |a_{i, i}|\cdot |x_i|
+    = |a_{i, i}x_i|
+    = \left|\sum_{i\ne j} a_{i, j}x_j\right|
+    \le \sum_{i\ne j} |a_{i, j}|\cdot |x_j|
+    = |x_i|\sum_{i\ne j} |a_{i, j}|
+\end{equation}
+    $i\in \N_n$は任意であったので、これは\eqref{eq:2.15}に矛盾する。
+    \item $J\subseteq \N_n$の場合：$k\in J$を任意に固定する。$A\bm{x}= \bm{0}$の第$k$成分を考えることにより、
+\begin{equation} \label{eq:2.16}
+    |a_{k, k}|\le \sum_{i\ne j} |a_{i, j}|\left|\frac{x_j}{x_k}\right|
+\end{equation}
+    を得る。$j\in J$のときは、$|x_j|/|x_k|= 1$。一方で$j\not\in J$のときは$|x_j|/|x_k|< 1$である。したがって$j\not\in J$のとき、$a_{k, j}\ne 0$とすると、\eqref{eq:2.16}が狭義の不等号$(<)$で成立することになり、$A$の優対角性に反する。ゆえに$j\not\in J$ならば、$a_{k, j}= 0$でなければならない。ところが、これは$A$が可約であることを意味し、$A$の既約性に反する。
+\end{enumerate}
 \end{proof}
 
-% p19までは終わり
 
 \section{Gaussの消去法}
     連立一次方程式
 \begin{equation} \label{eq:2.18}
-    A\bm{x}= \bm{b}\iff \sum_{j= 1}^n a_{(i, j)}x_j= b_j\ \ (1\le i\le n)
+    A\bm{x}= \bm{b}\iff \sum_{j= 1}^n a_{i, j}x_j= b_j\ \ (1\le i\le n)
 \end{equation}
-    の解法の中でもっとも基本的であり、応用上も重要なのは\underline{Gaussの消去法}である。ここで、$A= (a_{(i, j)})\in \R^{n\times n}$は係数行列、$\bm{b}= (b_i)\in \R^n$は右辺ベクトル、$\bm{x}= (x_i)\in \R^n$は解ベクトルである。
+    の解法の中でもっとも基本的であり、応用上も重要なのは\underline{Gaussの消去法}である。ここで、$A= (a_{i, j})\in \R^{n\times n}$は係数行列、$\bm{b}= (b_i)\in \R^n$は右辺ベクトル、$\bm{x}= (x_i)\in \R^n$は解ベクトルである。
     Gaussの消去法では$A$と$\bm{b}$に基本変形
 \begin{enumerate}
     \item 第$i$行と第$j$行を交換する。
@@ -408,26 +451,26 @@
 \begin{equation}
     U\bm{x}= \bm{c}\iff
     \begin{pmatrix}
-    u_{(1, 1)}& u_{(1, 2)}& \cdots& u_{(1, n)}\\
-    & u_{(2, 2)}& \cdots& u_{(2, n)}\\
+    u_{1, 1}& u_{1, 2}& \cdots& u_{1, n}\\
+    & u_{2, 2}& \cdots& u_{2, n}\\
     & & \ddots& \vdots\\
-    \huge{\text{0}}& & & u_{(n, n)}\\
+    \huge{\text{0}}& & & u_{n, n}\\
     \end{pmatrix}
     \begin{pmatrix}x_1\\ x_2\\ \vdots\\ x_n\end{pmatrix}= 
     \begin{pmatrix}c_1\\ c_2\\ \vdots\\ c_n\end{pmatrix}
 \end{equation}
     の形に変形する。この過程を\underline{前進消去}という。基本変形によって係数行列の正則性は損なわれないことに注意する。ひとたびこのような形に変形できたなら、解を求めることは容易になる。すなわち一変数の一次方程式を下から順に解いて、
 \begin{equation}
-    x_n= \frac{1}{u_{(n, n)}}c_n, \ldots, x_1= \frac{1}{u_{(1, 1)}}\left(c_1- \sum_{j= 2}^n u_{(1, j)}x_j\right)
+    x_n= \frac{1}{u_{n, n}}c_n, \ldots, x_1= \frac{1}{u_{1, 1}}\left(c_1- \sum_{j= 2}^n u_{1, j}x_j\right)
 \end{equation}
     とすればよい。この過程を\underline{後退代入}という。
-    前進消去の過程をもう少し詳しく見るために$A^{(1)}= (a^{(1)}_{(i, j)})= A, \bm{b}= (b^{(1)}_i)= \bm{b}$とおき、前進消去の第1段、すなわち$a^{(1)}_{(1, 1)}$の下にある成分を0に変形する過程を経て、
+    前進消去の過程をもう少し詳しく見るために$A^{(1)}= (a^{(1)}_{i, j})= A, \bm{b}= (b^{(1)}_i)= \bm{b}$とおき、前進消去の第1段、すなわち$a^{(1)}_{1, 1}$の下にある成分を0に変形する過程を経て、
 \begin{equation}
     \begin{pmatrix}
-    a^{(1)}_{(1, 1)}& a^{(1)}_{(1, 2)}& \cdots& a^{(1)}_{(1, n)}\\
-    0& a^{(2)}_{(2, 2)}& \cdots& a^{(2)}_{(2, n)}\\
+    a^{(1)}_{1, 1}& a^{(1)}_{1, 2}& \cdots& a^{(1)}_{1, n}\\
+    0& a^{(2)}_{2, 2}& \cdots& a^{(2)}_{2, n}\\
     \vdots& \vdots& \ddots& \vdots\\
-    0& a^{(2)}_{(n, 2)}& \cdots& a^{(2)}_{(n, n)}
+    0& a^{(2)}_{n, 2}& \cdots& a^{(2)}_{n, n}
     \end{pmatrix}
     \begin{pmatrix}x_1\\ x_2\\ \vdots\\ x_n\end{pmatrix}
     = \begin{pmatrix}b^{(1)}_1\\ b^{(2)}_2\\ \vdots\\ b^{(2)}_n\end{pmatrix}
@@ -435,35 +478,48 @@
     と変形したとしよう。具体的には
 \begin{align}
     a^{(2)}_{(i, j)}
-    &= a^{(1)}_{(i, j)}- \frac{a^{(1)}_{(i, 1)}}{a^{(1)}_{(1, 1)}}   a^{(1)}_{(1, j)}\ \ (i= 2, \ldots, n,\ j= 2, \ldots, n)\\
+    &= a^{(1)}_{i, j}- \frac{a^{(1)}_{i, 1}}{a^{(1)}_{1, 1}}   a^{(1)}_{1, j}\ \ (i= 2, \ldots, n,\ j= 2, \ldots, n)\\
     b^{(2)}_{(i)}
-    &= b^{(1)}_{(i)}- \frac{a^{(1)}_{(i, 1)}}{a^{(1)}_{(1, 1)}}  b^{(1)}_{(1)}\ \ (i= 2, \ldots, n)
+    &= b^{(1)}_{(i)}- \frac{a^{(1)}_{(i, 1)}}{a^{(1)}_{1, 1}}  b^{(1)}_{(1)}\ \ (i= 2, \ldots, n)
 \end{align}
-    という関係がある。そして前進消去の第2段では$a^{(2)}_{(2, 2)}$の下にある成分を0にする。このように変形を続けていくと前進消去の第$k$段では、$A^{(k)}= (a^{(k)}_{(i, j)}),\ \bm{b}^{(k)}= (b^{(k)}_i)$から$A^{(k+ 1)}, \bm{b}^{(k+ 1)}$
+    という関係がある。そして前進消去の第2段では$a^{(2)}_{2, 2}$の下にある成分を0にする。このように変形を続けていくと前進消去の第$k$段では、$A^{(k)}= (a^{(k)}_{i, j}),\ \bm{b}^{(k)}= (b^{(k)}_i)$から$A^{(k+ 1)}, \bm{b}^{(k+ 1)}$
 \begin{equation} \label{eq:2.19}
-    a^{(k+ 1)}_{(i, j)}= a^{(k)}_{(i, j)}- \frac{a^{(k)}_{(i, j)}}{a^{(k)}_{(k, k)}}a^{(k)}_{(k, j)}
+    a^{(k+ 1)}_{i, j}= a^{(k)}_{i, j}- \frac{a^{(k)}_{i, j}}{a^{(k)}_{k, k}}a^{(k)}_{k, j}
 \end{equation}
-
 \begin{equation} \label{eq:1.20}
-    b^{k+1}_{(i)}= b^{(k)}_{(i)}N
+    b^{k+1}_{i}= b^{(k)}_{i}- \frac{a^{(k)}_{i, k}}{a^{(k)}_{k, k}}b^{(k)}_k\ \ (i= k+ 1, \ldots, n)
 \end{equation}
+    に従って計算する。ただし
+\begin{equation}
+    a^{(k+ 1)}_{i, j}= a^{(k)}_{i, j}\ \ (i= k,\ j= k, \ldots, n)
+\end{equation}
+    としておく。第$n- 1$段の消去後に、最終的に得られる$A^{(n)}$は、
+\begin{equation} \label{eq:2.21}
+    A^{(n)}= 
+\begin{pmatrix}
+    a^{(1)}_{1, 1}& a^{(1)}_{1, 2}& \cdots& \cdots& a^{(1)}_{1, n}\\
+    {}& a^{(2)}_{2, 2}& \cdots& \cdots& a^{(2)}_{2, n}\\
+    {}& {}& a^{(3)}_{3, 3}& \cdots& \vdots\\
+    {}& {}& {}& \ddots& \vdots\\
+    \huge{\text{0}}& {}& {}& {}& a^{(n)}_{n, n}
+\end{pmatrix}
+\end{equation}
+    となり、これは上で$U$とかいた行列に他ならない。
+    ただしここまでの議論では、第$k$段の前進消去において$a^{(k)}_{k, k}\ne 0$が仮定されており、そうでない場合には行の交換が必要である。もちろん行の交換が必要になるか否かは、一般に計算の前にはわからない。しかし次の定理\ref{thm:2.4.1}で述べるように行の交換を必要としないような係数行列$A$の必要十分性は知られている。なおこの$a^{(k)}_{k, k}$のことを\underline{ピボット(枢軸、pivot)}という。
 
-
-
-% 何の定理・証明？
-\begin{southm}{a}
+\begin{southm}{a} \label{thm:2.4.1}
     $A\in \R^{n\times n}$を係数行列とする連立一次方程式にGaussの消去法を適用した際に、
  \begin{equation} \label{eq:2.22}
-    a^{(1)}_{(1, 1)}\ne 0,\ a^{(2)}_{(2, 2)}\ne 0,\ \ldots,\ a^{(n)}_{(n, n)}\ne 0
+    a^{(1)}_{1, 1}\ne 0,\ a^{(2)}_{2, 2}\ne 0,\ \ldots,\ a^{(n)}_{n, n}\ne 0
  \end{equation}
-    が成り立つための必要十分条件は、$A$のすべての首座小行列\eqref{eq:2.21}が正則であることである。
+    が成り立つための必要十分条件は、$A$のすべての首座小行列\eqref{eq:2.22}が正則であることである。
 \end{southm}
 \begin{proof}
-    $A_1= (a_{(1, 1)})= (a^{(1)}_{(1, 1)})$なので、$(a^{(1)}_{(1, 1)})\ne 0$と$A_1$が正則であることは同値である。次に
+    $A_1= (a_{1, 1})= (a^{(1)}_{1, 1})$なので、$(a^{(1)}_{1, 1})\ne 0$と$A_1$が正則であることは同値である。次に
 \begin{equation} \label{eq:2.23}
-    a^{(1)}_{(1, 1)}\ne 0,\ a^{(2)}_{(2, 2)}\ne 0,\ \ldots,\ a^{(l)}_{(l, l)}\ne 0\iff A_1,\ \ldots,\ A_nが正則
+    a^{(1)}_{1, 1}\ne 0,\ a^{(2)}_{2, 2}\ne 0,\ \ldots,\ a^{(l)}_{l, l}\ne 0\iff A_1,\ \ldots,\ A_nが正則
 \end{equation}
-    という命題を考える。\eqref{eq:2.23}が$l= 1,\ 2,\ \ldots, k\ \ (1\le k\le n- 1)$に対して成立すると仮定したとき、$l= k+ 1$が成立することを確かめれば、帰納法より、定理の主張が証明できたことになる。
+    という命題を考える。\eqref{eq:2.23}が$l= 1, 2, \ldots, k\ \ (1\le k\le n- 1)$に対して成立すると仮定したとき、$l= k+ 1$が成立することを確かめれば、帰納法より、定理の主張が証明できたことになる。
     第$k- 1$段の消去の後には、係数行列は
 \end{proof}
 
@@ -482,54 +538,54 @@
 \begin{equation}
     A^{(k)}= 
 \begin{pmatrix}
-    a^{(1)}_{(1, 1)}& a^{(1)}_{(1, 2)}& \cdots& \cdots& \cdots& a^{(1)}_{(1, n)}\\
+    a^{(1)}_{1, 1}& a^{(1)}_{1, 2}& \cdots& \cdots& \cdots& a^{(1)}_{1, n}\\
     {}& \ddots& {}& {}& {}& \ddots\\
-    {}& {}& a^{(k)}_{(k, k)}& a^{(k)}_{(k, k+ 1)}& \cdots& a^{(k)}_{(k, n)}\\
-    {}& {}& a^{(k)}_{(k+ 1, k)}& a^{(k)}_{(k+ 1, k+ 1)}& \cdots& a^{(k)}_{(k+ 1, k)}\\
+    {}& {}& a^{(k)}_{k, k}& a^{(k)}_{k, k+ 1}& \cdots& a^{(k)}_{k, n}\\
+    {}& {}& a^{(k)}_{k+ 1, k}& a^{(k)}_{k+ 1, k+ 1}& \cdots& a^{(k)}_{k+ 1, k}\\
     {}& {}& \vdots& {}& \ddots& \vdots\\
-    \huge{\text{0}}& {}& a^{(k)}_{(n, k)}& a^{(k)}_{(n, k+ 1)}& \cdots& a^{(k)}_{(n, n)}
+    \huge{\text{0}}& {}& a^{(k)}_{n, k}& a^{(k)}_{n, k+ 1}& \cdots& a^{(k)}_{n, n}
 \end{pmatrix}
 \end{equation}
-    と変形されている。$1\le m\le n$とすると、$A^{(k)}$の$m$座の首座小行列$A^{(k)}_m$は$A$の$m$次の首座小行列$A_m$にGaussの消去法を適用して、第$k- 1$段の消去後に得られる行列と同じである。すなわち$(A^{(k)})_m= (A_m)^{(k)}$であるから、これを$A^{(k)}_m$とかく。ただし$m\le k$のときは$A^{(k)}_m= A^{(m)}_m$である。消去法の変形によって係数行列の正則性は失われないので、$A^{(k)}_m$が正則であることと、$A_m$が正則であることは同値である。$1\le k\le n- 1$として、\eqref{eq:2.23}が$l= 1, \ldots, k$に対して成立すると仮定しよう。そして第$k$段の消去を行って、$a^{(k+ 1)}_{(k+ 1, k+ 1)}$を算出したいが、それには$A^{(k)}_{k+ 1}$に着目すればよい。いま
+    と変形されている。$1\le m\le n$とすると、$A^{(k)}$の$m$座の首座小行列$A^{(k)}_m$は$A$の$m$次の首座小行列$A_m$にGaussの消去法を適用して、第$k- 1$段の消去後に得られる行列と同じである。すなわち$(A^{(k)})_m= (A_m)^{(k)}$であるから、これを$A^{(k)}_m$とかく。ただし$m\le k$のときは$A^{(k)}_m= A^{(m)}_m$である。消去法の変形によって係数行列の正則性は失われないので、$A^{(k)}_m$が正則であることと、$A_m$が正則であることは同値である。$1\le k\le n- 1$として、\eqref{eq:2.23}が$l= 1, \ldots, k$に対して成立すると仮定しよう。そして第$k$段の消去を行って、$a^{(k+ 1)}_{k+ 1, k+ 1}$を算出したいが、それには$A^{(k)}_{k+ 1}$に着目すればよい。いま
 \begin{equation}
     A^{(k)}_k= 
 \begin{pmatrix}
     A^{(k)}_{k- 1}& \cdots\\
-    \bm{0}^\top& a^{(k)}_{(k, k)}
+    \bm{0}^\top& a^{(k)}_{k, k}
 \end{pmatrix},\ \
-A^{(k)}_{(k+ 1)}= 
+A^{(k)}_{k+ 1}= 
 \begin{pmatrix}
     A^{(k)}_{k- 1}& \cdots& \cdots\\
-    {}& a^{(k)}_{(k, k)}& a^{(k)}_{(k, k+ 1)}\\
-    \bm{0}^\top& a^{(k)}_{(k+ 1, k)}& a^{(k)}_{(k+ 1, k+ 1)}
+    {}& a^{(k)}_{k, k}& a^{(k)}_{k, k+ 1}\\
+    \bm{0}^\top& a^{(k)}_{k+ 1, k}& a^{(k)}_{k+ 1, k+ 1}
 \end{pmatrix}
 \end{equation}
     であるから、
 \begin{align}
-    \det{A^{(k)}_{(k)}}
-    &= \det{A^{(k)}_{(k- 1)}}\cdot a^{(k)}_{(k, k)},\\
-    \det{A^{(k)}_{(k+ 1)}}
-    &= \det{A^{(k)}_{(k- 1)}}\cdot \big[a^{(k)}_{(k, k)}a^{(k)}_{(k+ 1, k+ 1)}- a^{(k)}_{(k, k+ 1)}a^{(k)}_{(k+ 1, k)}\big]
+    \det{A^{(k)}_{k}}
+    &= \det{A^{(k)}_{k- 1}}\cdot a^{(k)}_{k, k},\\
+    \det{A^{(k)}_{k+ 1}}
+    &= \det{A^{(k)}_{k- 1}}\cdot \big[a^{(k)}_{k, k}a^{(k)}_{k+ 1, k+ 1}- a^{(k)}_{k, k+ 1}a^{(k)}_{k+ 1, k}\big]
 \end{align}
     と計算できる。したがって\eqref{eq:2.19}も使うと、
 \begin{equation}
-    \det{A^{(k)}_{(k+ 1)}}= \det{A^{(k)}_{(k)}}\cdot a^{(k+ 1)}_{(k+ 1, k+ 1)}
+    \det{A^{(k)}_{k+ 1}}= \det{A^{(k)}_{k}}\cdot a^{(k+ 1)}_{k+ 1, k+ 1}
 \end{equation}
     すなわち
 \begin{equation}
     \det{A_{k+ 1}}\ne 0\iff
-    \det{A^{(k)}}_{(k+ 1)}\ne 0\iff
-    a^{(k+ 1)}_{(k+ 1, k+ 1)}\ne 0
+    \det{A^{(k)}}_{k+ 1}\ne 0\iff
+    a^{(k+ 1)}_{k+ 1, k+ 1}\ne 0
 \end{equation}
     であり、帰納法の仮定の下で、\eqref{eq:2.23}が$l= k+ 1$のときも成立することが確かめられた
 
     この定理と問題の結果を組み合わせると以下の定理\ref{thm:2.4.2}が得られる。
 
-\begin{southm}{1}
+\begin{southm}{a} \label{thm:2.4.2}
     $A\in \R^{n\times n}$が、正定値実対称、一般化狭義優対角、あるいは符号条件\eqref{eq:2.17}を満たす正則な優対角行列のいずれかならば、連立一次方程式\eqref{eq:2.18}に対するGaussの消去法は\eqref{eq:2.22}を満たす。
 \end{southm}
     
-    次に\eqref{eq:2.22}を仮定せず、一般の正則行列$A$に対してGaussの消去法を適用することを考える。この場合$a^{(k)}_{(k, k)}= 0$となった際に、行の交換が必要になるが、数値計算の観点からはこれだけでは不十分である。まずはStewartによる次の例を検討する。
+    次に\eqref{eq:2.22}を仮定せず、一般の正則行列$A$に対してGaussの消去法を適用することを考える。この場合$a^{(k)}_{k, k}= 0$となった際に、行の交換が必要になるが、数値計算の観点からはこれだけでは不十分である。まずはStewartによる次の例を検討する。
 
 \begin{souexample}
     方程式
@@ -560,7 +616,7 @@ A^{(k)}_{(k+ 1)}=
     0& 0& 5.000& 0.0000
 \end{pmatrix}
 \end{align}
-    となる。そして後退代入は$x_3= 0.000, x_2= 2.499, x_1= 3.000$となり、近似解として許容できないような数値が得られる。この計算は前進消去の第1段に問題がある。すなわちこの際のピボット0.001の逆数は、他の成分と比較して相当に大きい、従って第1段の消去後の2行目、3行目においては、1行目からきた数値の影響が大きく、もとからあった数値がほとんど影響していない。たとえば第$(2, 2)$成分は$3.712+ 2000= 2004$と計算されており、もともとの3.712のの持っている桁が3桁が無視されている。そしてその情報落ちで得られた数値を使って第2段消去を行ったため、第$(3, 3), (3, 4)$成分とともに桁落ちが起きている。結果的に情報落ち、桁落ちを含んだ結果を用いて後退代入を行い、全く見当違いの解を算出したわけである。
+    となる。そして後退代入は$x_3= 0.000,\ x_2= 2.499,\ x_1= 3.000$となり、近似解として許容できないような数値が得られる。この計算は前進消去の第1段に問題がある。すなわちこの際のピボット0.001の逆数は、他の成分と比較して相当に大きい、従って第1段の消去後の2行目、3行目においては、1行目からきた数値の影響が大きく、もとからあった数値がほとんど影響していない。たとえば第$(2, 2)$成分は$3.712+ 2000= 2004$と計算されており、もともとの3.712の持っている桁が3桁が無視されている。そしてその情報落ちで得られた数値を使って第2段消去を行ったため、第$(3, 3), (3, 4)$成分とともに桁落ちが起きている。結果的に情報落ち、桁落ちを含んだ結果を用いて後退代入を行い、全く見当違いの解を算出したわけである。
     次にこのような問題を避けるため、できるだけ大きなピボットを用いて第1段消去を行うことを考える。それには第1行目と第3行目を交換しておけばよい。そうすると、
 \begin{align}
 \begin{pmatrix}
@@ -581,30 +637,30 @@ A^{(k)}_{(k+ 1)}=
     0& 0& 1.868& 1.867
 \end{pmatrix}
 \end{align}
-    これで後退代入を行うと、$x_3= 0.9995, x_2= 1.000, x_1= 0.9985$となる。相対誤差がもっとも大きいのは$x_3$で$x_3- 1/1\approx 1.5\times 10^{-3}$だが、4桁で計算していることを考えると妥当である。
+    これで後退代入を行うと、$x_3= 0.9995,\ x_2= 1.000,\ x_1= 0.9985$となる。相対誤差がもっとも大きいのは$x_3$で$x_3- 1/1\approx 1.5\times 10^{-3}$だが、4桁で計算していることを考えると妥当である。
 \end{souexample}
 
-    この例を教訓にすると$a^{(k)}_{(k, k)}\ne 0$であっても次のように行の交換を行うことが推奨される。
+    この例を教訓にすると$a^{(k)}_{k, k}\ne 0$であっても次のように行の交換を行うことが推奨される。
 
     \underline{部分ピボット選択(partial pivoting)}：第$k$段の前進消去の前に
 \begin{equation} \label{eq:2.24}
-    |a^{(k)}_{(p_k, k)}|= \max_{k\le i\le n}|a^{(k)}_{(i, k)}|
+    |a^{(k)}_{p_k, k}|= \max_{k\le i\le n}|a^{(k)}_{i, k}|
 \end{equation}
     をみたす$p_k\ \ (k\le p_k\le n)$を探して、第$p_k$行と第$k$行を交換する($p_k$が2つ以上ある場合には番号の小さいほうを選択することにする)。このようにすると\eqref{eq:2.19}や\eqref{eq:2.20}は
 \begin{align}
-    a^{(k+ 1)}_{(i, j)}
-    &= a^{(k)}_{(i, j)}- \frac{a^{(k)}_{(i, k)}}{a^{(k)}_{(p_k, k)}}a^{(k)}_{(p_k, j)}\ \ (i= k+ 1, \ldots, n,\ \ j= k+ 1, \ldots, n),\\
-    b^{(k+ 1)}_{(i)}
-    &= b^{(k)}_{(i)}- \frac{a^{(k)}_{(i, k)}}{a^{(k)}_{(p_k, k)}}b^{(k)}_{(p_k)}\ \ (i= k+ 1, \ldots, n)
+    a^{(k+ 1)}_{i, j}
+    &= a^{(k)}_{i, j}- \frac{a^{(k)}_{i, k}}{a^{(k)}_{p_k, k}}a^{(k)}_{p_k, j}\ \ (i= k+ 1, \ldots, n,\ \ j= k+ 1, \ldots, n),\\
+    b^{(k+ 1)}_{i}
+    &= b^{(k)}_{i}- \frac{a^{(k)}_{i, k}}{a^{(k)}_{p_k, k}}b^{(k)}_{p_k}\ \ (i= k+ 1, \ldots, n)
 \end{align}
-    となるが、定義により$\left|\frac{a^{(k)}_{(i, k)}}{a^{(k)}_{(p_k, k)}}\right|\le 1$なので例\ref{2.4.3}のような問題が生じる可能性を減らすことができる。
+    となるが、定義により$\left|\frac{a^{(k)}_{i, k}}{a^{(k)}_{p_k, k}}\right|\le 1$なので例\ref{2.4.3}のような問題が生じる可能性を減らすことができる。
 
 
 \section{LU分解とコレスキー分解}
     引き続き連立一次方程式\eqref{eq:2.18}とそのGaussの消去法を考察する。基本変形は、係数行列に左から基本行列をかける操作として表現できる。これにより、以下で詳しく述べるようにGaussの消去法の計算過程は、係数行列$A$を上三角行列と下三角行列に分解することが同値であることが導かれる。数学的には単なる言い換えであるにすぎないが、数値計算の観点からは、プログラミング向きの表現が得られることや有利なアルゴリズムが設計できるなどの多くの利点がある。
     この事実を詳しく述べるためにはFrobenius行列$F_i\in \R^{n\times n}\ (1\le k\le n)$を定義しておくと便利である。これは、
 \begin{equation}
-    \bm{f}_k= \begin{pmatrix}0, \ldots, 0, f_{{k+ 1}, k}, \ldots, f_{n, k}\end{pmatrix}^\top\in \R^n
+    \bm{f}_k= \begin{pmatrix}0, \ldots, 0, f_{k+ 1, k}, \ldots, f_{n, k}\end{pmatrix}^\top\in \R^n
 \end{equation}
     の形のベクトルに対して、
 \begin{equation}
@@ -649,9 +705,39 @@ A^{(k)}_{(k+ 1)}=
 \end{pmatrix}
 \end{equation}
 
+% p33の内容
+    はじめに、前進消去の第$k$段を行った後に得られる小行列$\tilde{A}^{(k+ 1)}= \left(a^{(k+ 1)}_{i, j}\right)_{k+ 1\le i, j\le n}$が再び対称行列となることを示そう。$a_{i, j}= a_{j, i}$であるから、\eqref{eq:2.19}より、
+\begin{equation}
+    a^{(2)}_{j, i}
+    = a_{j, i}- \frac{a_{j, 1}}{a_{1, 1}}a_{1, i}
+    = a_{i, j}- \frac{a_{i, 1}}{a_{1, 1}}a_{1, j}
+    = a^{(2)}_{i, j}\ \ (i, j= 2, \ldots, n)
+\end{equation}
+    となり、これは$\tilde{A}^{(2)}$が対称であることを示している。まったく同様に、$\tilde{A}^{(k+ 1)}$も対称である。これにより、
+\begin{equation}
+    v_{i, j}
+    = \frac{a^{(i)}_{i, j}}{a^{(i)}_{i, i}}
+    = \frac{a^{(i)}_{j, i}}{a^{(i)}_{i, i}}
+    = f_{j, i}
+\end{equation}
+    が成り立つことがわかる。ただし$f_{i, j}$は\eqref{eq:2.32}で定義したものであり、$L$の第$(i, j)$成分んを表す。したがって$V= L^\top$を得る。このことを定理\ref{thm:2.5.4}, 定理\ref{thm:2.5.5}としてまとめる。
 
+\begin{southm}{$LDL^\top$分解} \label{thm:2.5.4}
+    実対称行列$A\in \R^{n\times n}$は、仮定\eqref{eq:2.22}の下で、$A= LDL^\top$の形に一意に分解可能である。ただし$D= \diag{(a^{(i)}_{i, i})}$であり、$L$は定理\ref{thm:2.5.1}と同じ単位下三角行列である。
+\end{southm}
 
-
+    実対称行列$A$が正定値であるならば、定理\ref{thm:2.4.2}により、\eqref{eq:2.22}は自動的に満たされ、加えて上で定義した$\tilde{A}^{(k)}$は正定値実対称行列となることが保証される。とくに$a^{(i)}_{i, i}> 0$である。したがって$M= \diag{\left(a^{(i)}_{i, i}\right)}$と定義して、$S= LM$を考えると、
+\begin{equation}
+    AA^\top
+    = (LM)(LM)^\top
+    = LM^2L^\top
+    = LDL^\top
+    = A
+\end{equation}
+    を得る。すなわち次の定理が示せた。
+\begin{southm}{Cholesky分解(Cholesky factorization/Cholesky decomposition)} \label{thm:2.5.5}
+    正定値実対称行列$A\in \R^{n\times n}$は、下三角行列$S= LM\in \R^{n\times n}$を用いて、$A= SS^\top$の形に一意に分解できる。
+\end{southm}
 
 
 
