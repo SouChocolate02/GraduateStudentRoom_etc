@@ -1,0 +1,22 @@
+%Introduction_Lean
+\documentclass[dvipdfmx, leqno]{jsbook}
+\usepackage{soupreamble}
+
+\title{ゼロから始めるLean言語入門}
+\author{手を動かして学ぶ形式数学ライブラリ開発、井上亜星}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter{Leanによる初めての証明}
+    自然数の集合$\N$を以下で定義する。また数$\type{0}$と後者関数$\succ$\footnote{後者関数$\type{succ}$を$\succ$で書く。}を定義する。
+\begin{tcolorbox}
+    \type{inductive MyNat where}\\
+        \type{| zero}\\
+        \type{| succ(n : MyNat)}
+\end{tcolorbox}
+
+
+\end{document}
