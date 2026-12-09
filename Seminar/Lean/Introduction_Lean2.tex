@@ -1,0 +1,83 @@
+%Introduction_Lean
+\documentclass[dvipdfmx, leqno]{jsbook}
+\usepackage{soupreamble}
+
+\title{ゼロから始めるLean言語入門}
+\author{手を動かして学ぶ形式数学ライブラリ開発、井上亜星}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+% preambleに付け足す
+% \succ関数を定義する。\succ{n}
+
+
+\chapter{Leanによる初めての証明}
+    自然数の集合$\N$を以下で定義する。また数$\type{0}$と後者関数$\succ$\footnote{後者関数$\type{succ}$を$\succ$で書く。}を定義する。
+
+
+% ここから後で付け足す
+    Peanoの公理における$\type{0}$と$\succ{n}$が定義されているかを確認するためには$\type{\#check}$で型を確認すればよい。
+
+\begin{lstlisting}[caption= , label= code:check_zero&succ]
+#check MyNat.zero
+#check MyNat.succ
+\end{lstlisting}
+
+    マウスオーバーすると$\type{MyNat.succ}$は$\type{MyNat}\to \type{MyNat}$の写像であり、$\type{MyNat.zero}$は$\type{MyNat}$型の整数であることが確認できる。
+    関数$\type{MyNat.succ}$に定数$\type{MyNat.zero}$を適用すると
+\begin{lstlisting}[caption= ,label= code:check_succ(zero)]
+#check MyNat.succ.zero
+\end{lstlisting}
+
+
+\subsection{$1$や$2$の定義} \label{sec:1,2の定義}
+    $1$に相当する$\type{MyNat.one}$、$2$に相当する$\type{MyNat.two}$を定める。
+\begin{lstlisting}[caption= , label= code:def_one&two]
+%/--自前で定義した1-/
+def MyNat.one:= MyNat.succ .zero
+%/--自前で定義した2-/
+def MyNat.two:= MyNat.succ .one
+\end{lstlisting}
+
+\subsection{和の演算}
+    自然数の後者の数は$\type{succ}$を使って定義できることを\S\ref{sec:1,2の定義}でみた。和の性質\underline{0を足しても変化しない}ことを用いて、和$\type{MyNat.add}$を定義する。
+
+\begin{lstlisting}[caption= , label= code:def_MyNat_add]
+/--MyNat同士の足し算-/
+def MyNat.add(m n : MyNat) : MyNat :=
+    match n with
+    | .zero => m
+    | .succ n=> succ(add m n)
+\end{lstlisting}
+
+    $\type{match}$を用いて条件分岐でMyNat型を定める。
+
+\subsection{$1+ 1= 2$をMyNat.addで表す}
+    $1+ 1$はLeanでは
+    % $\type{MyNat.add MyNat.one MyNat.one}$
+\begin{lstlisting}[caption= , label= code:write_1+1=2]
+#check MyNat.add.one.one=.two
+\end{lstlisting}
+% 逆ポーランド記法？
+\begin{souremark}
+    Leanでは関数$f(x)$をカッコ$(\ )$を使わず、$\type{f x}$と表すことに注意する。
+\end{souremark}
+
+
+\subsection{$1+ 1= 2$が正しいことを証明する}
+    % \texttt{#reduce}で両辺の式を簡約化する
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
